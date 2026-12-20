@@ -43,3 +43,7 @@ Source for all consensus-based variables (earnings and revenue surprise, SUE) an
 The notebooks expect Google Colab with Google Drive, and the expansion notebooks clone and push to a GitHub repository set in their first cell. Point `GITHUB_REPO` at your own copy before running them.
 
 Prices from Yahoo and factors from the French library are revised over time, so a fresh download will not reproduce the published numbers exactly.
+
+## Licence scope
+
+The MIT licence covers the source code and notebooks in this repository. It does not cover third-party data or material (transcripts, the Loughran-McDonald dictionary, S&P Capital IQ data, Yahoo Finance prices, SEC filings or the Kenneth R. French Data Library), none of which is redistributed here.
