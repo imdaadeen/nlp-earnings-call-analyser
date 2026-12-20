@@ -1,0 +1,41 @@
+# Pinned data sources for the project. Reference only: the pilot notebooks hard-code
+# these values in their first cells; this file records them in one place for the expansion.
+
+transcripts:
+  provider: Hugging Face
+  dataset_id: zcyeee/sp500-earnings-call-turns
+  revision: 4d654ea923810ae0de6716643d61099327d3b411
+  licence: unknown (Decision 9) - transcript text is never committed
+
+sentiment_dictionary:
+  name: Loughran-McDonald Master Dictionary 1993-2025
+  source_page: https://sraf.nd.edu/loughranmcdonald-master-dictionary/
+  sha256: e2d1328682bab7d2187684fb9f5420bb730401c9eefc00daf835edd203f4859d
+  committed: false
+
+prices:
+  provider: Yahoo Finance via yfinance 0.2.66 (auto_adjust=False)
+  pilot_file_sha256: 99ad5a4490689e3ba7602bb47acab62d73654b8bdd157467473cab5725d5dea7
+  committed: false   # Yahoo history can be revised; keep the original download in Drive
+
+event_timing:
+  provider: SEC EDGAR (8-K Item 2.02 filings and press releases)
+  committed: derived tables only (edgar_8k_item202_04.csv); raw filings re-downloadable
+
+consensus:
+  provider: S&P Capital IQ Pro (web Consensus page export, 4 decimals)
+  committed: false   # licensed; see DATA.md
+
+factors:
+  provider: Kenneth R. French Data Library
+  url: https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_daily_CSV.zip
+  pilot_file_sha256: 22ddbe90cb8a14084074524f6c5c2b7d64f79ae31c7575143cefc0e68e0199fa
+  committed: false   # the library updates this file; keep the pilot copy in Drive
+
+universe:
+  pilot: [MSFT, AAPL, NVDA, AMZN, TSLA, META]
+  megacap_screen:
+    source: Capital IQ, S&P 500 constituents, market cap >= US$200bn as of 2026-11-30
+    original_file: data/megacap_screen_2026-11-30.xlsx (not committed)
+    original_sha256: b2523b8eca02ef98de342e32f5330d50010e9d13bf710901326f7cba4dbcbce1
+    ticker_list: expansion_53_companies/data/reference/megacap_universe_2026-11-30.csv

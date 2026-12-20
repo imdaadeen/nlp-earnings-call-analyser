@@ -1,0 +1,54 @@
+screen_rank,company_name,exchange,ticker,pilot_firm
+1,Apple Inc.,NASDAQGS,AAPL,True
+2,NVIDIA Corporation,NASDAQGS,NVDA,True
+3,Microsoft Corporation,NASDAQGS,MSFT,True
+4,Alphabet Inc.,NASDAQGS,GOOGL,False
+5,"Amazon.com, Inc.",NASDAQGS,AMZN,True
+6,"Tesla, Inc.",NASDAQGS,TSLA,True
+7,"Meta Platforms, Inc.",NASDAQGS,META,True
+8,Broadcom Inc.,NASDAQGS,AVGO,False
+9,Eli Lilly and Company,NYSE,LLY,False
+10,Berkshire Hathaway Inc.,NYSE,BRK.A,False
+11,Walmart Inc.,NASDAQGS,WMT,False
+12,JPMorgan Chase & Co.,NYSE,JPM,False
+13,Visa Inc.,NYSE,V,False
+14,"Micron Technology, Inc.",NASDAQGS,MU,False
+15,"Advanced Micro Devices, Inc.",NASDAQGS,AMD,False
+16,ExxonMobil Holdings Corporation,NYSE,XOM,False
+17,Johnson & Johnson,NYSE,JNJ,False
+18,Mastercard Incorporated,NYSE,MA,False
+19,AbbVie Inc.,NYSE,ABBV,False
+20,Costco Wholesale Corporation,NASDAQGS,COST,False
+21,Chevron Corporation,NYSE,CVX,False
+22,The Coca-Cola Company,NYSE,KO,False
+23,Palantir Technologies Inc.,NASDAQGS,PLTR,False
+24,The Procter & Gamble Company,NYSE,PG,False
+25,"Cisco Systems, Inc.",NASDAQGS,CSCO,False
+26,"The Home Depot, Inc.",NYSE,HD,False
+27,"Merck & Co., Inc.",NYSE,MRK,False
+28,Oracle Corporation,NYSE,ORCL,False
+29,General Electric Company,NYSE,GE,False
+30,Bank of America Corporation,NYSE,BAC,False
+31,"Palo Alto Networks, Inc.",NASDAQGS,PANW,False
+32,UnitedHealth Group Incorporated,NYSE,UNH,False
+33,Intel Corporation,NASDAQGS,INTC,False
+34,Philip Morris International Inc.,NYSE,PM,False
+35,Morgan Stanley,NYSE,MS,False
+36,RTX Corporation,NYSE,RTX,False
+37,"Applied Materials, Inc.",NASDAQGS,AMAT,False
+38,Caterpillar Inc.,NYSE,CAT,False
+39,Texas Instruments Incorporated,NASDAQGS,TXN,False
+40,Thermo Fisher Scientific Inc.,NYSE,TMO,False
+41,"Netflix, Inc.",NASDAQGS,NFLX,False
+42,Amgen Inc.,NASDAQGS,AMGN,False
+43,"The Goldman Sachs Group, Inc.",NYSE,GS,False
+44,Lam Research Corporation,NASDAQGS,LRCX,False
+45,Linde plc,NASDAQGS,LIN,False
+46,"CrowdStrike Holdings, Inc.",NASDAQGS,CRWD,False
+47,International Business Machines Corporation,NYSE,IBM,False
+48,"Arista Networks, Inc.",NYSE,ANET,False
+49,The Walt Disney Company,NYSE,DIS,False
+50,"Gilead Sciences, Inc.",NASDAQGS,GILD,False
+51,American Express Company,NYSE,AXP,False
+52,Dell Technologies Inc.,NYSE,DELL,False
+53,GE Vernova Inc.,NYSE,GEV,False

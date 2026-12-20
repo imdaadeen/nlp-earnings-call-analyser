@@ -1,0 +1,3 @@
+sample,full_b_pp,full_p_dk,full_p_wcb,drops,drops_negative,drops_p_below_05,drops_p_below_holm_bar,b_min_pp,b_max_pp,weakest_drop,weakest_b_pp,weakest_p_dk,weakest_p_wcb,largest_slope_drop,drops_failing_rule,reading,status
+46 firms (confirmatory sample),-0.3449060919,0.005498119876,0.0275,46,46,46,43,-0.3853888464,-0.2456841789,BAC,-0.2744137809,0.03355666269,0.0627,PLTR,,not driven by one company (every drop negative with DK p < 0.05),exploratory (not pre-registered; Decision 75)
+all-52 (46 + six pilot firms),-0.2839687867,0.01503653944,0.0553,52,52,49,12,-0.3149427222,-0.195910497,PLTR,-0.195910497,0.0622960729,0.1083,PLTR,BAC;CSCO;PLTR,"descriptive (all-52 H1 already indeterminate after Holm, notebook 11)",exploratory (not pre-registered; Decision 75)

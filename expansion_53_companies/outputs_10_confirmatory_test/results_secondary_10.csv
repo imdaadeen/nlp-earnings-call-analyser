@@ -1,0 +1,8 @@
+test,what,n,n_quarters,n_2008_10,estimate,se_dk,t_dk,p_dk,ci_lo,ci_hi,t_cr1,p_boot,n_draws,boot,p_family,restrictions,wald_hc1,p_asymptotic,p_holm,holm_threshold,reading,status
+S1,"d: H2 slope difference, 2008-10 minus other years",2660,76,331,-0.007224894911,0.003954321504,-1.82708839,0.07166483394,-0.0151023073,0.0006525174745,-1.455973563,0.1901,9999,"restricted wild cluster bootstrap by quarter, Rademacher",0.1901,,,,0.3802,0.025,indeterminate (not significant after Holm),"secondary, pilot-motivated (Addendum A1)"
+S1 context,"H2 slope, other years (b)",,,,0.004862447217,0.002997763218,,0.1089946015,-0.001109403346,0.01083429778,,,,,,,,,,,,"secondary, pilot-motivated (Addendum A1)"
+S1 context,"H2 slope, 2008-10 (b + d)",,,,-0.002362447694,0.003048115966,,0.4407458866,-0.008434606076,0.003709710688,,,,,,,,,,,,"secondary, pilot-motivated (Addendum A1)"
+S2,joint test: H1 slopes equal across 42 companies (reference GILD),2660,76,,,,,,,,,0.2874,9999,"restricted wild cluster bootstrap by quarter, Rademacher",0.2874,41,53.50051304,0.09129814451,0.3802,0.05,indeterminate (not significant after Holm),"secondary, pilot-motivated (Addendum A1)"
+S2 descriptive,Cochran's Q over 42 firm-by-firm H1 slopes,,,,60.63343614,,,,,,,,,,,41,,0.02463872928,,,,"secondary, pilot-motivated (Addendum A1)"
+S2 descriptive,I-squared,,,,0.3238054346,,,,,,,,,,,,,,,,,"secondary, pilot-motivated (Addendum A1)"
+S2 descriptive,companies whose 95% CI excludes 0 (expected by chance: 2.1),,,,2,,,,,,,,,,,,,,,,,"secondary, pilot-motivated (Addendum A1)"

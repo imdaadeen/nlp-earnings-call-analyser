@@ -1,0 +1,38 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+client_secret*.json
+token*.json
+service_account*.json
+
+# Licensed or restricted data (see DATA.md)
+**/data/capiq_consensus/
+**/capiq*/
+*consensus*.xlsx
+*consensus*.csv
+*screen*.xlsx
+**/outputs_0*/
+!**/outputs_06_hypothesis_tests/
+*transcript*text*
+*.parquet
+Loughran-McDonald_MasterDictionary*.csv
+
+# Raw downloads
+**/raw/
+*.zip
+
+# Python, Jupyter and OS
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.cache/
+.DS_Store
+Thumbs.db
+*.tmp
+*.log

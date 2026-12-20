@@ -1,0 +1,2 @@
+hypothesis,outcome,predicted_sign,status,n,n_firms,n_quarters,k,b,se_dk,t_dk,p_dk,ci_lo_dk,ci_hi_dk,se_qcl,p_qcl,ci_lo_qcl,ci_hi_qcl,r2,t_cr1,p_wcb,n_draws,n_clusters,wcb_weights,effect_per_1sd
+H2 unconditional,"CAR[+2,+60]",-,secondary (section 5),2660,46,76,52,0.003573968386,0.002617564028,1.365379546,0.1762151778,-0.001640486553,0.008788423325,0.002769793405,0.2008975163,-0.001943743023,0.009091679795,0.04964956634,1.881100271,0.0685,9999,46,webb,+0.36 pp return per 1 SD

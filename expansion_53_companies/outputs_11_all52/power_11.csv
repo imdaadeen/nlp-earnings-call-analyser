@@ -1,0 +1,59 @@
+sample,test,n,sigma,vif,design_effect,alpha,mde_per_1sd,units
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),H1,3068,0.078,1.1,1,0.0125,0.4931989901,pp
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),H1,3068,0.078,1.1,1,0.0167,0.4778793156,pp
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),H1,3068,0.078,1.1,1,0.025,0.455344576,pp
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),H1,3068,0.078,1.1,1,0.05,0.4137777226,pp
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),H1,3068,0.078,1.1,2,0.0125,0.6974887007,pp
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),H1,3068,0.078,1.1,2,0.0167,0.6758234094,pp
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),H1,3068,0.078,1.1,2,0.025,0.6439544749,pp
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),H1,3068,0.078,1.1,2,0.05,0.5851700671,pp
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),H1,3068,0.078,1.1,4,0.0125,0.9863979801,pp
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),H1,3068,0.078,1.1,4,0.0167,0.9557586313,pp
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),H1,3068,0.078,1.1,4,0.025,0.910689152,pp
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),H1,3068,0.078,1.1,4,0.05,0.8275554451,pp
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),H2,3068,0.109,1.1,1,0.0125,0.6892139733,pp
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),H2,3068,0.109,1.1,1,0.0167,0.6678057103,pp
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),H2,3068,0.109,1.1,1,0.025,0.6363148562,pp
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),H2,3068,0.109,1.1,1,0.05,0.5782278431,pp
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),H2,3068,0.109,1.1,2,0.0125,0.9746957484,pp
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),H2,3068,0.109,1.1,2,0.0167,0.9444198926,pp
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),H2,3068,0.109,1.1,2,0.025,0.8998850996,pp
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),H2,3068,0.109,1.1,2,0.05,0.8177376578,pp
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),H2,3068,0.109,1.1,4,0.0125,1.378427947,pp
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),H2,3068,0.109,1.1,4,0.0167,1.335611421,pp
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),H2,3068,0.109,1.1,4,0.025,1.272629712,pp
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),H2,3068,0.109,1.1,4,0.05,1.156455686,pp
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),H3,3282,0.24,1.1,1,0.0125,1.478043258,% of the vol ratio
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),H3,3282,0.24,1.1,1,0.0167,1.431805402,% of the vol ratio
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),H3,3282,0.24,1.1,1,0.025,1.363829314,% of the vol ratio
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),H3,3282,0.24,1.1,1,0.05,1.238562309,% of the vol ratio
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),H3,3282,0.24,1.1,2,0.0125,2.096649041,% of the vol ratio
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),H3,3282,0.24,1.1,2,0.0167,2.030866431,% of the vol ratio
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),H3,3282,0.24,1.1,2,0.025,1.934179386,% of the vol ratio
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),H3,3282,0.24,1.1,2,0.05,1.756073891,% of the vol ratio
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),H3,3282,0.24,1.1,4,0.0125,2.977932634,% of the vol ratio
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),H3,3282,0.24,1.1,4,0.0167,2.88411147,% of the vol ratio
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),H3,3282,0.24,1.1,4,0.025,2.746258932,% of the vol ratio
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),H3,3282,0.24,1.1,4,0.05,2.492464984,% of the vol ratio
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),H4,3282,0.0017,1.1,1,0.0125,1.039285544,bp of price
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),H4,3282,0.0017,1.1,1,0.0167,1.00700341,bp of price
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),H4,3282,0.0017,1.1,1,0.025,0.9595174463,bp of price
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),H4,3282,0.0017,1.1,1,0.05,0.871926371,bp of price
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),H4,3282,0.0017,1.1,2,0.0125,1.469771712,bp of price
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),H4,3282,0.0017,1.1,2,0.0167,1.424117879,bp of price
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),H4,3282,0.0017,1.1,2,0.025,1.356962586,bp of price
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),H4,3282,0.0017,1.1,2,0.05,1.233090099,bp of price
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),H4,3282,0.0017,1.1,4,0.0125,2.078571088,bp of price
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),H4,3282,0.0017,1.1,4,0.0167,2.014006819,bp of price
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),H4,3282,0.0017,1.1,4,0.025,1.919034893,bp of price
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),H4,3282,0.0017,1.1,4,0.05,1.743852742,bp of price
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),S1 (slope difference),3068,0.109,1.1,1,0.025,1.933803813,pp
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),S1 (slope difference),3068,0.109,1.1,1,0.05,1.757273458,pp
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),S1 (slope difference),3068,0.109,1.1,2,0.025,2.734811579,pp
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),S1 (slope difference),3068,0.109,1.1,2,0.05,2.485159957,pp
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),S1 (slope difference),3068,0.109,1.1,4,0.025,3.867607625,pp
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),S1 (slope difference),3068,0.109,1.1,4,0.05,3.514546915,pp
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),S2 (SD of company slopes),3039,0.078,1.1,1,0.025,0.8621636752,pp (tau)
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),S2 (SD of company slopes),3039,0.078,1.1,1,0.05,0.8051889827,pp (tau)
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),S2 (SD of company slopes),3039,0.078,1.1,2,0.025,1.219283562,pp (tau)
+all-52 (46 confirmatory + 6 pilot firms; not an independent test; notebook 10 governs),S2 (SD of company slopes),3039,0.078,1.1,2,0.05,1.13870918,pp (tau)

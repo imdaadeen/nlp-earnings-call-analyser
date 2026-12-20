@@ -1,0 +1,22 @@
+# Python 3.13 (Google Colab, December 2026).
+# Versions below are the ones recorded in the pilot's run_info files.
+# Notebook 03 was run locally with pandas 3.0.5 (run_info_03.csv); notebooks 04-06 used pandas 2.2.3 in Colab.
+
+# Core analysis (run_info_06.csv)
+numpy==2.4.6
+pandas==2.2.3
+scipy==1.16.3
+statsmodels==0.15.0
+matplotlib==3.10.0
+pyarrow==23.0.1        # Parquet; the analysis_05.parquet hash depends on this version
+
+# Data collection
+datasets               # Hugging Face transcripts, notebooks 01-02 (version not recorded)
+gdown                  # downloads the Loughran-McDonald dictionary, notebook 02
+yfinance==0.2.66       # notebook 04
+requests               # SEC EDGAR and Kenneth French downloads, notebooks 04-05
+openpyxl               # reads Capital IQ Excel exports, notebook 04
+
+# Notebook tooling
+jupyter
+papermill              # optional: run a notebook from the pilot folder (see pilot_6_companies/README.md)
