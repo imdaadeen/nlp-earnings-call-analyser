@@ -4,7 +4,9 @@ Does management sound gloomier than usual on an earnings call, and does the mark
 
 This project measures how the tone of management's answers on quarterly earnings calls changes from one call to the next, and tests whether an unexpected change predicts the share price reaction, later drift, volatility and next quarter's earnings surprise. The tests were pre-registered before any outcome data was pulled, developed on a six-company pilot and then run once on 46 held-out S&P 500 mega-caps (2,660 calls, 2007 to 2025).
 
-**Main result.** When management's Q&A answers are more negative than that company's recent norm, the two-day abnormal return around the call is lower, beyond what the earnings and revenue surprise explain: about −0.34 percentage points per one standard deviation of unexpected negativity (95% CI −0.59 to −0.10, Holm-adjusted p = 0.022, wild cluster bootstrap p = 0.028). The effect is small, and the other three pre-registered hypotheses (drift, volatility, next-quarter surprise) are not supported.
+**Main result.** When management's Q&A answers are more negative than that company's recent norm, the two-day abnormal return around the call is lower, beyond what the earnings and revenue surprise explain: about −0.34 percentage points per one standard deviation of unexpected negativity (95% CI −0.59 to −0.10, Holm-adjusted p = 0.022, wild cluster bootstrap p = 0.028). The effect is small, and the other three pre-registered hypotheses (drift, volatility, next-quarter surprise) are not supported. An exploratory check that adds Wells Fargo, which the frozen screen missed, leaves the H1 conclusion unchanged (−0.37 pp per SD, 95% CI −0.61 to −0.12).
+
+The full write-up is in [`docs/writeup/writeup.md`](docs/writeup/writeup.md).
 
 ![H1 estimate in the pilot, all 52 firms and the 46 held-out firms](expansion_53_companies/outputs_15_figure1/fig1_h1_three_samples_15.png)
 
@@ -39,11 +41,16 @@ Each pipeline stage was frozen with SHA-256 hashes before the next stage's data 
 | Pilot, 5 firms | Exploratory (used to develop the method) | 325 | +0.14 pp (95% CI −0.76 to +1.03) | Not significant |
 | **46 held-out mega-caps** | **Confirmatory** | **2,660** | **−0.34 pp (−0.59 to −0.10); Holm p 0.022** | Not significant after Holm |
 | All 52 pooled | Descriptive (includes the pilot firms) | 3,068 | −0.28 pp (−0.51 to −0.06); Holm p 0.060 | Not significant after Holm |
+| 46 + Wells Fargo | Exploratory (WFC added after the confirmatory results were known) | 2,720 | −0.37 pp (−0.61 to −0.12); Holm p 0.015, for comparison only | Same signs, not significant |
+| All 52 + Wells Fargo | Descriptive | 3,128 | −0.31 pp (−0.54 to −0.07); Holm p 0.041, for comparison only | Same signs, not significant |
+
+Each sample is scaled by its own ΔNeg standard deviation (0.211 pp for the 46, 0.212 pp with WFC), so the rows are close to, but not exactly in, the same units. Only the 46-firm row is the pre-registered test.
 
 What holds up:
 
 - **Not driven by one company.** Dropping each of the 46 firms in turn leaves the H1 slope negative with p < 0.05 every time (range −0.39 to −0.25 pp; exploratory check).
-- **Robust to the pre-specified sensitivities.** The sign is stable across 17 pre-specified variations of the measure, window, controls and sample ([Figure 3](expansion_53_companies/outputs_14_exhibits/fig3_h1_sensitivities_14.png)).
+- **Robust to the pre-specified sensitivities.** The sign is stable across 17 pre-specified variations of the measure, window, controls and sample ([Figure 2 of the write-up](expansion_53_companies/outputs_14_exhibits/fig3_h1_sensitivities_14.png)).
+- **Unchanged by adding Wells Fargo.** With WFC added to the 46 (60 calls, 2.2% of the H1 sample), H1 stays negative with Driscoll-Kraay, quarter-clustered and company bootstrap p-values all below 0.05. WFC's own slope is −1.23 pp per SD (Newey-West p 0.013; descriptive). This check was run after the confirmatory results were known, so it does not strengthen the confirmatory evidence.
 - **The design behaves as expected.** The EPS surprise predicts the announcement return with the usual sign, which suggests the timing and outcome construction are sound.
 
 What does not:
@@ -60,7 +67,7 @@ Full result tables are in [`expansion_53_companies/`](expansion_53_companies/) a
 - **Small effect.** −0.34 pp per standard deviation is statistically detectable across 2,660 calls but modest next to the typical two-day move.
 - **One of four.** Only H1 is supported out of four confirmatory hypotheses.
 - **A corrected first run.** After the first confirmatory run, a conversion error was found in the second-source transcripts (a legal notice was being counted as management text). It was corrected and both runs are reported; H1 holds in both ([first run](expansion_53_companies/outputs_10_confirmatory_test_asrun_2026-12-15/)).
-- **One firm missing from the sampling frame.** Wells Fargo met the screen's threshold but was not in the frozen screen. The confirmatory sample was not changed; adding it later is an exploratory check that has not yet been run.
+- **One firm missing from the sampling frame.** Wells Fargo met the screen's threshold but was not in the frozen screen. The confirmatory sample was not changed. Adding it in an exploratory check, with its rules fixed before any WFC outcome was computed, leaves the H1 conclusion unchanged (notebook 16).
 
 ## Repository layout
 
@@ -75,14 +82,15 @@ nlp-earnings-call-analyser/
 ├── src/                         hash checker and data-dictionary generator
 ├── docs/
 │   ├── methodology/             frozen pre-registration, Addendum A1, Stage 4 tone method
+│   ├── writeup/                 the final write-up
 │   └── data_dictionary/         how the pilot datasets connect
 ├── pilot_6_companies/           six-company development pilot
 │   ├── notebooks/               notebooks 02 to 06 (tone, unexpected tone, data, variables, tests)
 │   ├── outputs_06_hypothesis_tests/   result tables and forest plot
 │   └── reports/                 interpretation of the pilot results
 └── expansion_53_companies/      mega-cap sample (confirmatory test)
-    ├── notebooks/               notebooks 01 to 15, in pipeline order
-    ├── outputs_10_ … 15_ …/     result tables and figures
+    ├── notebooks/               notebooks 01 to 16, in pipeline order
+    ├── outputs_10_ … 16_ …/     result tables and figures (16: Wells Fargo, exploratory)
     ├── tests/                   synthetic-data tests run before each real run
     └── data/reference/          the 53-company universe (tickers only)
 ```
@@ -91,7 +99,7 @@ nlp-earnings-call-analyser/
 
 The notebooks were written for Google Colab and are published as they were run. They read licensed inputs from Google Drive and, in the expansion, clone and push to the author's working repository, so **they will not run end to end from this repository alone**. See [DATA.md](DATA.md) for what each step needs and where to get it.
 
-To rerun the pipeline you need your own access to the licensed inputs (S&P Capital IQ Pro for consensus estimates and the second-source transcripts), then run the expansion notebooks in order, 01 to 15, as described in [`expansion_53_companies/README.md`](expansion_53_companies/README.md). The analysis notebooks (10 to 15) were each tested on synthetic outcomes before their one real run; the tests are in [`expansion_53_companies/tests/`](expansion_53_companies/tests/) and also need the row-level analysis file, which is not published.
+To rerun the pipeline you need your own access to the licensed inputs (S&P Capital IQ Pro for consensus estimates and the second-source transcripts), then run the expansion notebooks in order, 01 to 15, as described in [`expansion_53_companies/README.md`](expansion_53_companies/README.md). The Wells Fargo check reruns notebooks 01 to 09 with `SAMPLE = "wfc"` and then runs notebook 16. The analysis notebooks (10 to 16) were each tested on synthetic outcomes before their one real run; the tests are in [`expansion_53_companies/tests/`](expansion_53_companies/tests/) and also need the row-level analysis file, which is not published.
 
 The result tables and figures here are the saved outputs of the logged runs. They have not been regenerated from this public copy, and nothing in this repository has been run end to end outside the original environment.
 
