@@ -11,13 +11,15 @@ This repository publishes code, method documents, aggregate result tables and fi
 | SEC EDGAR | 8-K Item 2.02 acceptance times, press releases (call times), company CIKs | Public US government records | No raw filings. Notebooks 01, 06 and 09 download them (set `SEC_USER_AGENT`, see `.env.example`). |
 | Yahoo Finance via `yfinance` | Daily prices for the stocks and SPY | Personal-use terms | No. Notebook 07 downloads them. |
 | [Kenneth R. French Data Library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html) | Fama-French daily factors (one sensitivity) | Free; cite | No. Notebook 07 downloads them. |
-| S&P Capital IQ Pro | Point-in-time consensus EPS and revenue; transcripts for quarters missing from the main source (UNH, LRCX, NFLX, MS and some pilot quarters); the market-cap screen that defined the universe | Subscription licence | **No raw or row-level data.** Only aggregate regression results that use these variables as controls or inputs. |
+| S&P Capital IQ Pro | Point-in-time consensus EPS and revenue; transcripts for quarters missing from the main source (UNH, LRCX, NFLX, MS, WFC and some pilot quarters); the market-cap screen that defined the universe | Subscription licence | **No raw or row-level data.** Only aggregate regression results that use these variables as controls or inputs. |
 
 Source for all consensus-based variables (earnings and revenue surprise, SUE) and for the second-source transcripts: **S&P Global Market Intelligence**.
 
 ## What is included
 
 - Aggregate result tables: coefficients, confidence intervals and p-values for H1 to H4, sensitivities, secondary tests, per-company slopes, leave-one-out estimates, power calculations and outcome standard deviations.
+- The exploratory Wells Fargo check (notebook 16): H1 to H4 with WFC added, WFC's own H1 slope and its call counts. No WFC per-call values are included.
+- The final write-up ([`docs/writeup/writeup.md`](docs/writeup/writeup.md)), which reports aggregate results only.
 - Figures produced by the notebooks.
 - Table 1 counts of firms and calls by GICS sector and by period.
 - The 53-company universe as a ticker list (company name, exchange, ticker, screen order). Market-cap values are not included.
@@ -39,6 +41,7 @@ Source for all consensus-based variables (earnings and revenue surprise, SUE) an
 3. Notebooks 04 and 05 need Capital IQ Pro transcripts (Word exports) for the gap quarters, and notebook 06 reads the transcript inventory notebook 04 writes. Each notebook checks the SHA-256 of its inputs against the frozen run, so a rebuild with different inputs stops at those checks until the expected hashes are updated. Treat any such rebuild as a replication, not a rerun.
 4. Notebook 08 needs Capital IQ Pro consensus exports (EPS and revenue, 4 decimals) for every firm-quarter on the request list notebook 07 writes.
 5. Notebooks 09 to 15 then run on the files the earlier steps produce.
+6. The Wells Fargo check runs notebooks 01 to 09 again with `SAMPLE = "wfc"` (WFC's own Capital IQ transcripts and consensus export, kept in separate folders) and then notebook 16.
 
 The notebooks expect Google Colab with Google Drive, and the expansion notebooks clone and push to a GitHub repository set in their first cell. Point `GITHUB_REPO` at your own copy before running them.
 

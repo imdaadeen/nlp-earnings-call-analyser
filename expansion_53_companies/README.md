@@ -2,6 +2,8 @@
 
 The pilot pipeline applied, unchanged, to S&P 500 companies with a market capitalisation of at least US$200bn on 30 November 2026 (53 companies). The six pilot firms are held out, and Berkshire Hathaway is excluded because it holds no quarterly earnings calls, which leaves **46 firms for the confirmatory test**. The rules were fixed in advance in the [pre-registration](../docs/methodology/stage5_preregistration_v3.1_FROZEN.md) and [Addendum A1](../docs/methodology/stage5_megacap_addendum_A1.md).
 
+Wells Fargo (WFC) met the screen's threshold but was missing from the frozen screen; this was found after the confirmatory results were known. The confirmatory sample was not changed. Notebooks 01 to 09 were run once more for WFC alone (`SAMPLE = "wfc"`), and notebook 16 adds it to the 46 and to all 52 as an **exploratory** check, with its settings and reading rule fixed before any WFC outcome was computed. Notebook 10 still governs the confirmatory claim.
+
 ## Pipeline
 
 | Step | Notebook | What it does | Published output |
@@ -22,6 +24,7 @@ The pilot pipeline applied, unchanged, to S&P 500 companies with a market capita
 | 13 | `13_outcome_sds` | Outcome standard deviations for interpreting effect sizes | [`outputs_13_outcome_sds/`](outputs_13_outcome_sds/) |
 | 14 | `14_exhibits` | Table 1 (firms and calls by sector and period) and the sensitivity figure | [`outputs_14_exhibits/`](outputs_14_exhibits/) |
 | 15 | `15_figure1` | H1 in the pilot, all 52 and the 46 | [`outputs_15_figure1/`](outputs_15_figure1/) |
+| 16 | `16_wfc_exploratory` | **Exploratory.** H1 to H4 on the 46 + Wells Fargo and on all 52 + Wells Fargo, after WFC has gone through notebooks 01 to 09 with `SAMPLE = "wfc"`. Reproduces notebooks 10 and 11 exactly before any WFC fit; runs once | [`outputs_16_wfc_exploratory/`](outputs_16_wfc_exploratory/) |
 
 The universe is in [`data/reference/megacap_universe_2026-11-30.csv`](data/reference/megacap_universe_2026-11-30.csv).
 
@@ -35,13 +38,15 @@ The universe is in [`data/reference/megacap_universe_2026-11-30.csv`](data/refer
 | `results_firm_by_firm_*.csv`, `forest_firm_by_firm_*.png` | Per-company slopes (descriptive) |
 | `coefficients_full_*.csv` | Every coefficient of every primary model |
 | `power_*.csv` | Minimum detectable effects |
+| `results_side_by_side_16.csv` | H1 to H4 for the 46, the 46 + WFC, all 52 and all 52 + WFC in one table (notebook 16, exploratory) |
+| `wfc_counts_16.csv`, `wfc_h1_slope_16.csv` | WFC's share of each estimation sample, and WFC's own H1 slope (descriptive) |
 | `outputs_10_confirmatory_test_asrun_2026-12-15/` | The first confirmatory run, before a transcript conversion error was corrected. Kept for the record; H1 is supported in both runs |
 
-Coefficients are in return units (−0.00345 = −0.345 percentage points) per one standard deviation of ΔNeg.
+Coefficients are in return units (−0.00345 = −0.345 percentage points) per one standard deviation of ΔNeg. Each sample is scaled by its own ΔNeg standard deviation (46 firms 0.2112 pp, 46 + WFC 0.2119 pp, all 52 0.2072 pp, all 52 + WFC 0.2080 pp), so estimates from different samples are close to, but not exactly in, the same units.
 
 ## Tests before each real run
 
-Notebooks 10, 12, 13 and 14 were run on synthetic outcomes, with the real tone and noise in place of returns, earnings and volatility, before their single real run. A planted effect had to be recovered and a null had to come back null. Notebook 15 was dry-run on committed files. See [`tests/`](tests/).
+Notebooks 10, 12, 13, 14 and 16 were run on synthetic outcomes, with the real tone and noise in place of returns, earnings and volatility, before their single real run. A planted effect had to be recovered and a null had to come back null. Notebook 15 was dry-run on committed files. See [`tests/`](tests/).
 
 ## Running the notebooks
 
