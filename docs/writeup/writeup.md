@@ -53,7 +53,7 @@ Small. The two day abnormal return on these calls has a standard deviation of 6.
 
 Sorting the calls into fifths gives a more practical picture.
 
-![Figure 1. Average two-day return by fifth of unexpected negativity](figures/fig1_fifths.png)
+![Figure 1. Average two day return by fifth of unexpected negativity](figures/fig1_fifths.png)
 
 *Figure 1. 3,162 calls held 9 November 2006 to 17 December 2025, 53 companies, repaired transcripts. Simple averages with no controls and no significance test. New descriptive analysis, added for this report.*
 
@@ -167,7 +167,7 @@ The second group is called “least negative” because the score counts negativ
 
 Table 4. Tone and share price, calls held January to September 2026
 
-| Company | Average unexpected negativity, 2026 (SD) | Call examined | That call (SD) | Two-day return vs SPY | Days 2 to 60 vs SPY | What moved the score |
+| Company | Average unexpected negativity, 2026 (SD) | Call examined | That call (SD) | Two day return vs SPY | Days 2 to 60 vs SPY | What moved the score |
 | --- | --- | --- | --- | --- | --- | --- |
 | Most negative |  |  |  |  |  |  |
 | Philip Morris | +1.29 | Q1 2026, 22 April | +2.13 | +9.6% | +9.9% | Flavour bans, past currency losses, figures of speech |
@@ -279,7 +279,7 @@ The second group is not called “most positive”. A low score means fewer nega
 
 **Table 6. Tone and share price, calls held in 2025**
 
-| Company | Average unexpected negativity, 2025 (SD) | Call examined | That call (SD) | Two-day return vs SPY | Days 2 to 60 vs SPY | What moved the score |
+| Company | Average unexpected negativity, 2025 (SD) | Call examined | That call (SD) | Two day return vs SPY | Days 2 to 60 vs SPY | What moved the score |
 | --- | --- | --- | --- | --- | --- | --- |
 | **Most negative** |  |  |  |  |  |  |
 | JPMorgan | +1.13 | Q1 2025, 11 April | +3.10 | +0.6% | +5.9% | Economy, credit risk |
@@ -296,7 +296,7 @@ The second group is not called “most positive”. A low score means fewer nega
 
 *SD = standard deviations of 0.2112 points. Days 2 to 60 are trading days. All ten examined calls followed a beat on both EPS and revenue consensus.*
 
-![Figure 4. Tone and two-day return, 40 calls](figures/fig4_forty_calls_2025.png)
+![Figure 4. Tone and two day return, 40 calls](figures/fig4_forty_calls_2025.png)
 
 *Figure 4. All 40 usable 2025 calls of the ten companies.*
 
@@ -459,9 +459,9 @@ Price, S.M., Doran, J.S., Peterson, D.R. and Bliss, B.A. (2012) ‘Earnings conf
 |  | Original 46 | All 53 |
 | --- | --- | --- |
 | Companies in the finished study | 46 | 53 (46, the six development companies and Wells Fargo) |
-| Calls in the two-day test, finished study (January 2007 to December 2025) | 2,660 | 3,128 |
+| Calls in the two day test, finished study (January 2007 to December 2025) | 2,660 | 3,128 |
 | Calls in the volatility and earnings tests, finished study | 2,874 | 3,342 |
-| Two-day test after 37 repairs and three early transcripts (from 9 November 2006) | 2,692 | 3,161 |
+| Two day test after 37 repairs and three early transcripts (from 9 November 2006) | 2,692 | 3,161 |
 | Volatility and earnings tests after repairs | 2,906 | 3,375 |
 | Calls held January to September 2026 in the update | **138, making 2,830 in the combined two day test** | 159, making 3,320. Every call was usable for every outcome |
 
@@ -514,7 +514,7 @@ The estimate barely moves. For the 53 companies the range sits so close to 0 tha
 
 ## Appendix C. Robustness of the confirmatory result
 
-| Check on the 46 companies | Two-day estimate, points | Note |
+| Check on the 46 companies | Two day estimate, points | Note |
 | --- | --- | --- |
 | Result of record | −0.34 (−0.59 to −0.10) | p 0.0055; clustered by quarter 0.018; bootstrap by company 0.028; adjusted for four tests 0.022 |
 | 17 planned checks | −0.22 to −0.39 | All negative; 16 of 17 with p below 0.05 |
@@ -527,7 +527,7 @@ All 52 companies from the original screen, development companies included, give 
 
 ## Appendix D. Development companies
 
-The development run covered five companies and 325 calls; Tesla had no usable Q&A at the time. It supported none of the four hypotheses. The two-day estimate was +0.14 points with a range from −0.76 to +1.03, nearly four times as wide as the later test. Nvidia had the most positive relationship of any company between gloomier tone and returns, then and in the full sample (+1.85 points). These results shaped two extra questions, whether the effect differs between companies and whether drift differs in 2008 to 2010. Both came back inconclusive on the 46 companies.
+The development run covered five companies and 325 calls; Tesla had no usable Q&A at the time. It supported none of the four hypotheses. The two day estimate was +0.14 points with a range from −0.76 to +1.03, nearly four times as wide as the later test. Nvidia had the most positive relationship of any company between gloomier tone and returns, then and in the full sample (+1.85 points). These results shaped two extra questions, whether the effect differs between companies and whether drift differs in 2008 to 2010. Both came back inconclusive on the 46 companies.
 
 ## Appendix E. How the contextual labels are being tested
 
@@ -560,7 +560,7 @@ The 2025 calls of that year’s ten companies follow.
 
 **All 40 calls**, with returns, are in [`selected_calls_2025_with_returns.csv`](data/selected_calls_2025_with_returns.csv).
 
-| Company | Two-day return vs SPY: Q1 call | Q2 call | Q3 call | Q4 call |
+| Company | Two day return vs SPY: Q1 call | Q2 call | Q3 call | Q4 call |
 | --- | --- | --- | --- | --- |
 | JPMorgan | +1.1% (+0.60) | +0.6% (+3.10) | −0.9% (−0.49) | −1.0% (+1.29) |
 | Palantir | +20.5% (+1.20) | −10.1% (+1.25) | +11.2% (−0.28) | −8.6% (+1.60) |

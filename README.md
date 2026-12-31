@@ -2,30 +2,58 @@
 
 Does management sound gloomier than usual on an earnings call, and does the market care?
 
-This project measures how the tone of management's answers on quarterly earnings calls changes from one call to the next, and tests whether an unexpected change predicts the share price reaction, later drift, volatility and next quarter's earnings surprise. The tests were pre-registered before any outcome data was pulled, developed on a six-company pilot and then run once on 46 held-out S&P 500 mega-caps (2,660 calls, 2007 to 2025).
+This project scores how negative management's answers are in the Q&A of an earnings call, compares each call with the same company's previous four, and tests whether an unexpected change goes with the share price reaction, later returns, volatility and the next earnings surprise. It covers 53 US mega caps (companies worth at least $200bn) and calls held up to September 2026.
 
-**Main result.** When management's Q&A answers are more negative than that company's recent norm, the two-day abnormal return around the call is lower, beyond what the earnings and revenue surprise explain: about −0.34 percentage points per one standard deviation of unexpected negativity (95% CI −0.59 to −0.10, Holm-adjusted p = 0.022, wild cluster bootstrap p = 0.028). The effect is small, and the other three pre-registered hypotheses (drift, volatility, next-quarter surprise) are not supported. An exploratory check that adds Wells Fargo, which the frozen screen missed, leaves the H1 conclusion unchanged (−0.37 pp per SD, 95% CI −0.61 to −0.12).
+**The short answer.** A gloomier Q&A than usual goes with a slightly weaker share price over two days, beyond what the earnings and revenue surprises explain. In the pre-registered test the difference is −0.34 percentage points for one standard deviation (95% range −0.59 to −0.10). There is no evidence that it predicts anything later. The effect is too small to trade on by itself. Its use is as a prompt to go back to the transcript.
 
-**2026 update (exploratory).** Adding calls held to September 2026 gives −0.34 (95% CI −0.56 to −0.13) for the same 46 companies. For all 53 companies it gives −0.28 (−0.57 to +0.01), a range that just includes 0. The method and all results are in [`annual_update/`](annual_update/).
+**Read the full write-up: [Gloomier than usual](docs/writeup/writeup.md)**
 
-The full write-up is in [`docs/writeup/writeup.md`](docs/writeup/writeup.md). It covers the word count. A second write-up will follow on the context behind the negative words.
+![H1 estimates for the 46 and 53 companies, before and after adding the 2026 calls](docs/figures/h1_estimates.png)
 
-![H1 estimate in the pilot, all 52 firms and the 46 held-out firms](expansion_53_companies/outputs_15_figure1/fig1_h1_three_samples_15.png)
+## Results
 
-## Research question
+### The pre-registered test
 
-Earnings calls have two parts: prepared remarks, which are scripted and legally reviewed, and the Q&A, where management answers analysts in real time. If anything in the language carries information the numbers do not, the Q&A is the likelier place for it.
+The hypotheses, model and sample rule were fixed before any outcome data was pulled. The method was developed on six other companies, then run on 46 companies that had played no part in it: 2,660 calls held January 2007 to December 2025.
 
-The measure is **unexpected Q&A negativity (ΔNeg)**: the share of Loughran-McDonald negative words in management's Q&A answers on a call, minus the company's average over its previous four eligible calls, scaled by the sample standard deviation. Comparing each company with itself removes stable differences in house style (some management teams always sound cautious) and leaves the change.
+| Hypothesis | Outcome | Predicted sign | Result |
+|---|---|---|---|
+| **H1** | Return on the call day and the next day | Negative | **Supported: −0.34 points (−0.59 to −0.10)**, Holm-adjusted p 0.022 |
+| H2 | Return over days 2 to 60 | Negative | Inconclusive |
+| H3 | Change in volatility | Positive | Inconclusive |
+| H4 | Next quarter's earnings surprise | Negative | Inconclusive |
 
-| Hypothesis | Outcome | Predicted sign |
+- **Steady sign.** All 17 planned checks give a negative estimate (−0.22 to −0.39), 16 of them with p below 0.05. Dropping any one company leaves it negative.
+- **Less secure strength.** Counting "question" as a negative word cuts the estimate to −0.22, with a range that includes 0. Without Bank of America, Cisco or Palantir, two of the three significance measures rise just above 5%.
+
+### Exploratory results, including 2026
+
+Everything below was chosen after past results were known, so it cannot confirm the test above.
+
+| Two day return for one standard deviation more negative wording, points (95% range) | Original 46 | All 53 |
 |---|---|---|
-| H1 | Announcement return, CAR[0,+1] | negative |
-| H2 | Post-call drift, CAR[+2,+60], given CAR[0,+1] | negative |
-| H3 | Change in volatility, log RV[+2,+61] / RV[−61,−2] | positive |
-| H4 | Next quarter's standardised earnings surprise | negative |
+| Finished study, calls held January 2007 to December 2025 | −0.34 (−0.59 to −0.10), the pre-registered test | −0.31 (−0.54 to −0.08) |
+| Combined, calls held November 2006 to September 2026 | −0.34 (−0.56 to −0.13) | −0.28 (−0.57 to +0.01) |
+
+- The 53 are the original 46, the six development companies and Wells Fargo, which the first screen missed. Their combined range just includes 0.
+- The 2026 calls are about 5% of the total, so the combined figures cannot show whether they agree with earlier ones. On their own they give +0.82 for the 53 companies (−1.09 to +2.72), a range too wide to say.
+- The other three outcomes stay inconclusive for both groups.
+
+One standard deviation is 0.2112 percentage points, about one extra negative word in every 470. Method and full results of the update: [`annual_update/`](annual_update/).
+
+### What moved the scores
+
+The write-up also reads the calls behind the most unusual scores. These are examples and do not test anything.
+
+- **Four calls from 2025.** JPMorgan's score jumped because its executives were talking about a recession. Palantir's jumped because they kept saying they solve customers' problems. Texas Instruments scored as calm on a call where four analysts asked why management sounded cautious, and the shares fell 14.5% against the market in two days. American Express named its main risk and held its guidance.
+- **Four case studies from 2026.** Philip Morris and Mastercard were the two most negative companies on the 2026 list, and Eli Lilly and JPMorgan the two least negative. Each study covers the result, the words behind the score, guidance, the question that matters for forecasts, and what followed.
+- **Ranking on tone alone did not sort returns.** This held for ten companies in 2025 and ten in 2026. Vocabulary with little to do with trading distorted five of the ten scores in 2025 and two in 2026.
+
+A second write-up will look at the context behind the negative words.
 
 ## Method
+
+The measure is **unexpected Q&A negativity (ΔNeg)**: the share of negative words in management's answers on a call, minus the company's average over its previous four eligible calls. Comparing each company with itself removes stable differences in house style and leaves the change. The Q&A is used because it is the part of the call management cannot script.
 
 1. **Transcripts.** Speaker-turn transcripts from a pinned Hugging Face dataset, matched to companies by SEC CIK with fixed entity rules. Quarters missing from that dataset were filled, by one rule for every company, from a second licensed source (S&P Capital IQ Pro), with layout-only conversion rules and an overlap test against the main source.
 2. **Tone.** Loughran-McDonald negative, positive and uncertainty word shares, scored separately for prepared remarks and Q&A, management speech only, with boilerplate, pleasantries and negated positives removed.
@@ -36,7 +64,11 @@ The measure is **unexpected Q&A negativity (ΔNeg)**: the share of Loughran-McDo
 
 Each pipeline stage was frozen with SHA-256 hashes before the next stage's data was looked at, and every notebook checks the hashes of its inputs before it runs. Changes after the pre-registration are logged in its section 11 with a date and a reason. On 31 December 2026, after the analysis, the wording of three methodology documents was edited to remove tool names; the method was not changed. Both sets of hashes are in [`docs/methodology/README.md`](docs/methodology/README.md).
 
-## Results
+The 2026 update uses the same model and controls. It adds the calls held January to September 2026, 37 repaired transcripts and three early calls. What changed and why is in [`annual_update/README.md`](annual_update/README.md) and Table 9 of the write-up.
+
+### How the finished study's samples compare
+
+Each sample here is scaled by its own standard deviation (0.211 for the 46, 0.212 with Wells Fargo), so the figures can differ slightly from the tables above, which use 0.2112 throughout.
 
 | Sample | Status | Calls | H1: CAR[0,+1] per 1 SD of ΔNeg | H2 to H4 |
 |---|---|---|---|---|
@@ -46,35 +78,15 @@ Each pipeline stage was frozen with SHA-256 hashes before the next stage's data 
 | 46 + Wells Fargo | Exploratory (WFC added after the confirmatory results were known) | 2,720 | −0.37 pp (−0.61 to −0.12); Holm p 0.015, for comparison only | Same signs, not significant |
 | All 52 + Wells Fargo | Descriptive | 3,128 | −0.31 pp (−0.54 to −0.07); Holm p 0.041, for comparison only | Same signs, not significant |
 
-The 2026 update adds two exploratory rows, on the 0.2112 scale and with 37 repaired transcripts:
-
-| Sample | Calls | H1: CAR[0,+1] per 1 SD of ΔNeg |
-|---|---|---|
-| 46 companies, calls to September 2026 | 2,830 | −0.34 pp (−0.56 to −0.13) |
-| All 53 companies, calls to September 2026 | 3,320 | −0.28 pp (−0.57 to +0.01) |
-
-In the first table, each sample is scaled by its own ΔNeg standard deviation (0.211 pp for the 46, 0.212 pp with WFC), so the rows are close to, but not exactly in, the same units. The write-up puts every sample on the 0.2112 scale, where the last row reads −0.31 (−0.54 to −0.08). Only the 46-firm row is the pre-registered test.
-
-What holds up:
-
-- **Not driven by one company.** Dropping each of the 46 firms in turn leaves the H1 slope negative with p < 0.05 every time (range −0.39 to −0.25 pp; exploratory check).
-- **Robust to the pre-specified sensitivities.** The sign is stable across 17 pre-specified variations of the measure, window, controls and sample ([sensitivity figure](expansion_53_companies/outputs_14_exhibits/fig3_h1_sensitivities_14.png)).
-- **Unchanged by adding Wells Fargo.** With WFC added to the 46 (60 calls, 2.2% of the H1 sample), H1 stays negative with Driscoll-Kraay, quarter-clustered and company bootstrap p-values all below 0.05. WFC's own slope is −1.23 pp per SD (Newey-West p 0.013; descriptive). This check was run after the confirmatory results were known, so it does not strengthen the confirmatory evidence.
-- **The design behaves as expected.** The EPS surprise predicts the announcement return with the usual sign, which suggests the timing and outcome construction are sound.
-
-What does not:
-
-- No evidence that tone predicts drift over the following quarter, a change in volatility or next quarter's earnings surprise.
-- The effect weakens when the six pilot firms are added. NVIDIA's own slope is positive.
-
-Full result tables are in [`expansion_53_companies/`](expansion_53_companies/) and the pilot's in [`pilot_6_companies/`](pilot_6_companies/).
+The effect is weaker when the six development companies are added, and NVIDIA's own slope is positive. The Wells Fargo check was run after the main results were known, so it does not strengthen them. Result tables are in [`expansion_53_companies/`](expansion_53_companies/) and [`pilot_6_companies/`](pilot_6_companies/), with a [chart of the 17 planned checks](expansion_53_companies/outputs_14_exhibits/fig3_h1_sensitivities_14.png).
 
 ## Limitations
 
 - **Survivorship.** Firms were chosen by their market capitalisation in November 2026, so the sample is today's largest companies looked at backwards. The result describes them, not the market as a whole.
 - **A word list, not a language model.** The Loughran-McDonald dictionary counts words without context. It cannot tell a negative word used about a competitor from one used about the company's own outlook.
-- **Small effect.** −0.34 pp per standard deviation is statistically detectable across 2,660 calls but modest next to the typical two-day move.
-- **One of four.** Only H1 is supported out of four confirmatory hypotheses.
+- **Small effect.** −0.34 pp per standard deviation is statistically detectable across 2,660 calls but modest next to the typical two day move.
+- **Timing.** Most companies publish results and hold the call close together. Daily prices cannot separate the reaction to the Q&A from the reaction to the release.
+- **One of four.** Only H1 is supported out of the four hypotheses.
 - **A corrected first run.** After the first confirmatory run, a conversion error was found in the second-source transcripts (a legal notice was being counted as management text). It was corrected and both runs are reported; H1 holds in both ([first run](expansion_53_companies/outputs_10_confirmatory_test_asrun_2026-12-15/)).
 - **One firm missing from the sampling frame.** Wells Fargo met the screen's threshold but was not in the frozen screen. The confirmatory sample was not changed. Adding it in an exploratory check, with its rules fixed before any WFC outcome was computed, leaves the H1 conclusion unchanged (notebook 16).
 
@@ -92,12 +104,13 @@ nlp-earnings-call-analyser/
 ├── docs/
 │   ├── methodology/             frozen pre-registration, Addendum A1, Stage 4 tone method
 │   ├── writeup/                 the write-up, its figures and the data behind them
+│   ├── figures/                 the chart at the top of this page
 │   └── data_dictionary/         how the pilot datasets connect
 ├── pilot_6_companies/           six-company development pilot
 │   ├── notebooks/               notebooks 02 to 06 (tone, unexpected tone, data, variables, tests)
 │   ├── outputs_06_hypothesis_tests/   result tables and forest plot
 │   └── reports/                 interpretation of the pilot results
-├── annual_update/               calls held to September 2026 (exploratory): notebooks and results
+├── annual_update/               2026 update (exploratory): notebooks and results
 └── expansion_53_companies/      mega-cap sample (confirmatory test)
     ├── notebooks/               notebooks 01 to 16, in pipeline order
     ├── outputs_10_ … 16_ …/     result tables and figures (16: Wells Fargo, exploratory)
