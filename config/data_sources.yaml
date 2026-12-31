@@ -20,7 +20,7 @@ prices:
 
 event_timing:
   provider: SEC EDGAR (8-K Item 2.02 filings and press releases)
-  committed: derived tables only (edgar_8k_item202_04.csv); raw filings re-downloadable
+  committed: false   # raw filings are re-downloadable; per-call timing is not published
 
 consensus:
   provider: S&P Capital IQ Pro (web Consensus page export, 4 decimals)

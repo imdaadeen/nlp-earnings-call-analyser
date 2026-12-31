@@ -50,4 +50,4 @@ Notebooks 10, 12, 13, 14 and 16 were run on synthetic outcomes, with the real to
 
 ## Running the notebooks
 
-They were written for Google Colab. Each one clones the working repository named in its first cell (`GITHUB_REPO`) using a `GITHUB_TOKEN` Colab Secret, reads licensed inputs from Google Drive, writes its outputs and pushes them back. To run them yourself, point `GITHUB_REPO` at your own copy and obtain the inputs listed in [DATA.md](../DATA.md).
+They were written for Google Colab. Each one clones the working repository named in its first cell (`GITHUB_REPO`) using a `GITHUB_TOKEN` Colab Secret, reads licensed inputs from Google Drive, and writes its outputs. Pushing the outputs back to GitHub is off by default in this public copy (`PUSH_TO_GITHUB = False`). To run them yourself, point `GITHUB_REPO` at your own private copy and obtain the inputs listed in [DATA.md](../DATA.md).

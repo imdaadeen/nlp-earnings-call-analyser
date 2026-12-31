@@ -1,427 +1,582 @@
 # Gloomier than usual: negative tone in earnings calls and what followed for US mega cap stocks
 
-Final version, 20 December 2026; updated 21 December 2026 with the Wells Fargo check (section 8).
+*31 December 2026. US mega caps, 53 companies. Results include calls held up to September 2026, from a run on 30 December.*
 
-## 0. Key findings
+## Summary
 
-This note studies 52 US mega caps and asks whether a management Q&A that is more negative than the firm’s own recent calls goes with the share price reaction, and with what follows. Across all 52 firms, a descriptive analysis that includes the 6 pilot firms, a Q&A one standard deviation more negative than usual goes with a two day abnormal return 0.28 pp lower, beyond what the earnings and revenue surprises explain, but the estimate is not significant after adjustment (Holm p 0.060). The note’s claims rest on the preregistered test on the 46 firms held out from method development, where the estimate is −0.34 pp (95% CI −0.59 to −0.10; Holm p 0.022). The tests of drift over the next three months, of volatility and of next quarter’s earnings surprise are indeterminate: they neither support nor rule out an effect.
+When management answers analysts’ questions more negatively than it usually does, the shares tend to do slightly worse over the next two days than the earnings and revenue numbers would explain. In the main test, 2,660 calls by 46 US mega caps (companies worth at least $200bn), the difference is about a third of a percentage point for a call one standard deviation gloomier than normal (−0.34, 95% range −0.59 to −0.10). A later, exploratory estimate covers all 53 mega caps in the S&P 500 that hold quarterly calls, with calls up to September 2026. It is a little smaller, at −0.28, and its range just includes 0 (−0.57 to +0.01).
 
-- **Design.** Hypotheses, model and sample rule were frozen before any share price or earnings data were downloaded. The 6 firms used to develop the method were held out, and the test ran on the other 46 (2,660 calls, 2007 to 2025), with Holm’s adjustment across four outcomes.
-- **Size.** −0.34 pp is about 5% of the standard deviation of the two day abnormal return (6.46%). It shows up across thousands of calls, not in a single one, and whether it could be traded was not tested.
-- **Limits.** One of four hypotheses is supported. The sign holds under all 17 prespecified checks, but significance after adjustment depends partly on treating “question” as neutral and on any one of three companies, so the result is moderately robust. It is an association: with daily prices, the reaction to the Q&A cannot be separated from the reaction to the release.
+That is too small to trade on by itself. Its use is as a prompt to go back to the transcript, because the same score can mean very different things. In 2025 JPMorgan’s jumped because its executives were talking about a recession. Palantir’s jumped because its executives kept saying they solve customers’ problems. At Texas Instruments the score improved on a call where four analysts asked why management sounded more cautious, and the shares fell 14.5% against the market in two days.
 
-![Figure 1. H1 in the pilot, all 52 firms and the 46 held-out firms](../../expansion_53_companies/outputs_15_figure1/fig1_h1_three_samples_15.png)
+**Headline (exploratory).** One standard deviation more negative wording went with a return of **−0.28 (−0.57 to +0.01)** points on the call day and the next day, using 3,320 calls by 53 companies. The original test on 46 companies gave −0.34 (−0.59 to −0.10). The combined number cannot show whether the calls held January to September 2026 agree with earlier ones, because they are only about 5% of the calls.
 
-Figure 1. The two day association in the pilot, all 52 firms and the 46 held-out firms. Points are H1 slopes (two day abnormal return per one SD of ΔNeg, in pp); bars are 95% Driscoll–Kraay intervals; Holm p on the right. Each slope is per SD of its own sample’s ΔNeg. The pilot (5 firms, 325 calls) is exploratory and ran an earlier version of the pipeline, and all 52 includes both the pilot firms and the 46, so the three rows are not independent[^1].
+What an analyst can take from the work so far:
 
-**What this means for an analyst.** An unusually negative Q&A is a reason to go back to the transcript and read what management was asked, not a standalone trading signal.
+- **Tone at the call carries some information beyond the surprise.** The link is modest, and it is an association. Daily prices cannot separate the Q&A from the release that came hours before it.
+- **There is no evidence that it predicts what comes later.** Results for the next three months’ returns, for volatility and for next quarter’s earnings surprise are all inconclusive.
+- **The weak returns sit in the most negative fifth of calls.** They lagged SPY by 0.42% on average, but 46% of them still did not fall, and an ordinary amount of gloom carried no information.
+- **Company context decides what a flag is worth.** Of the ten companies with the most unusual tone in 2025, five had scores distorted by vocabulary that had little to do with trading conditions. In 2026 it was two of the ten, Amgen and Palantir.
+- **Ranking stocks on tone alone did not work in the 2025 example.** The five most negative and five least negative companies had almost the same returns afterwards. The 2026 list was no clearer. The least negative five did about one point better over two days, but tone and return were not related across the 30 calls.
 
-## 1. Introduction
+**What comes next.** This first report covers the word count, an update is coming soon. It will use a large language model to look at the context behind the negative words, including what they refer to, and how management responds when challenged.
 
-Analysts listen closely to how management answers their questions. The quarterly financials are typically released prior to the call dates, but the Q&A is where analysts push on what the earnings leave out, and where management answers with less of a script than in the prepared remarks. If management sounds gloomier than usual when they answer, that may convey to the market what the reported results do not.
+## 1. Why listen for a change
 
-This note measures that with a word count. For each call it takes the share of management’s Q&A words that are negative in the Loughran–McDonald financial dictionary and compares it with the same firm’s previous four eligible earnings calls. Each firm has its own baseline tone, and some managements always use more negative words than others (section 4), so the measure, ΔNeg, is the change against the firm’s own recent calls rather than the level.
+Results are usually out before the earnings call starts. The prepared remarks are scripted, whereas the Q&A is where analysts press on what the release left out, and where management has the least control over the words it uses. Research supports paying attention to it, Matsumoto, Pronk and Roelofsen (2011) find that calls add information beyond the press release and that the discussion with analysts is the more informative part.
 
-The question is the one an analyst would ask after an unusually downbeat call. Does a ‘gloomier than usual’ Q&A go with a weaker share price reaction over the next two days, once the earnings and revenue surprises are accounted for? And does it say anything about what comes after: drift over the following three months, a change in volatility, or next quarter’s earnings surprise?
+However, the levels of tone are hard to compare. A bank discusses losses and delinquencies every quarter, a cybersecurity company discusses threats, and some executives are gloomier by temperament. Davis et al. (2015) highlight this as manager-specific optimism in call tone. This project therefore compares each company with itself. It takes the share of negative words in management’s answers and subtracts the average of the same company’s previous four calls. The difference is called **unexpected negativity**. A positive number means the Q&A was more negative than that company’s recent habit.
 
-Earlier studies find that call tone, and changes in it, go with returns around the announcement in broad samples of US firms (section 2). This note tests the idea on the largest and most closely followed US companies, where information should be priced fastest, under a design written down before any share price or earnings data had been downloaded (section 5). Six firms were used to develop the method and are held out of the test, which runs on the other 46 S&P 500 mega caps (2,660 calls from 2007 to 2025 for the two day test). Every rule, exclusion and correction is logged, including a pilot that supported none of the hypotheses and an error that forced a rerun.
+The closest earlier study is Druz et al. (2020). Across roughly 100,000 US calls from 2003 to 2016, they find that a one standard deviation rise in the negativity of answers goes with a two day abnormal return 0.32 points lower. The estimate here for the largest companies is close to that, although the two studies measure tone and control for results differently. Earlier work also reports drift: Price et al. (2012) find that call tone outweighs the earnings surprise over the following 60 trading days, while Druz et al. find no such drift after gloomier answers. Whether either pattern survives among the most closely followed shares in the world was an open question when work on this project began.
 
-The four questions and their answers, from the test on the 46 firms:
+## 2. What the numbers say
 
-- H1, the two day reaction: supported. A Q&A one standard deviation gloomier than usual goes with a two day abnormal return 0.34 pp lower (95% CI −0.59 to −0.10; Holm p 0.022).
-- H2, drift over days +2 to +60: indeterminate.
-- H3, a change in volatility: indeterminate.
-- H4, next quarter’s earnings surprise: indeterminate.
+### The two day reaction
 
-Across all 52 firms, including the six pilot firms, the two day estimate has the same sign but is weaker and not significant after adjustment (−0.28 pp; Holm p 0.060). That analysis is descriptive.
+**Table 1. Return on the call day and the next day, for one standard deviation more negative wording (points, 95% range)**
 
-The results are associations, not causes: with daily prices, the reaction to the Q&A cannot be separated from the reaction to the release. They cover US mega caps (US$200bn or more) only, and the measure counts words rather than reading them. Section 11 sets out these limits.
+|  | 53 companies | Original 46 |
+| --- | --- | --- |
+| Finished study, calls held January 2007 to December 2025 | −0.31 (−0.54 to −0.08) | −0.34 (−0.59 to −0.10) |
+| **Combined, calls held November 2006 to September 2026** | **−0.28 (−0.57 to +0.01)** | **−0.34 (−0.56 to −0.13)** |
 
-## 2. What earlier work found
+*Returns are measured against SPY and hold constant the EPS surprise, the revenue surprise, the return over the 59 trading days before the call, the usual level of negativity and the length of the Q&A. The combined result uses repaired transcripts; see Appendix B. One standard deviation is 0.2112 percentage points, about one extra negative word in every 470. Both rows cover the same companies: the second row adds calls, not companies.*
 
-**Word lists built for finance.** Early studies in finance borrowed general purpose word lists. [Loughran and McDonald (2011)](https://doi.org/10.1111/j.1540-6261.2010.01625.x) showed why that misleads. In 50,115 annual reports (10Ks) filed from 1994 to 2008, almost three quarters (73.8%) of the negative words counted by the Harvard General Inquirer list were words such as *tax*, *cost*, *capital*, *liability* and *foreign*, which are usually not negative in a financial context. With simple word counts, their own negative list was significantly related to returns around the filing date and the Harvard list was not; once words were weighted by how rare they are, the two lists performed about equally. This note uses their dictionary, and the same reasoning lies behind dropping “question” from it (section 4).
+The 46 company column of the first row is the confirmatory result. Its hypotheses, model and sample rule were established prior to price or earnings data being downloaded, and those 46 companies played no part in developing the method. It stays significant after allowing for the fact that four outcomes were tested (adjusted p 0.022). Everything else in this report is exploratory.
 
-**Earnings calls, and the Q&A in particular.** [Matsumoto, Pronk and Roelofsen (2011)](https://doi.org/10.2308/accr-10034) find that both parts of a call add information beyond the press release, but that the analysts’ discussion is the more informative part, especially when performance is poor and more analysts follow the firm. [Price et al. (2012)](https://doi.org/10.1016/j.jbankfin.2011.10.013) find that call tone predicts abnormal returns and trading volume around the call, that it outweighs the earnings surprise over the next 60 trading days, and that Q&A tone helps explain post-announcement drift, mainly among firms that pay no dividends.
+Past results were known when the combined analysis, the repairs and the 53 companies were chosen. The combined analysis was fixed prior to the 2026 result being calculated.
 
-**Changes in tone.** The closest study to this one is [Druz et al. (2020)](https://doi.org/10.1080/0015198X.2019.1707592). Using about 100,000 calls by US firms from 2003 to 2016 and the Loughran–McDonald lists, they measure the change in management’s net negativity from the previous quarter’s call, separately for the presentation and the answers. A one-SD rise in the negativity of answers goes with a two day abnormal return 0.32 pp lower (t = −11.6), and rises in negativity matter more than falls. They also report a smaller drift over days +2 to +60 after gloomier presentations, though not after gloomier answers, downward analyst revisions and lower next quarter earnings. Their long–short strategy earns less once the smallest third of firms is dropped, and the version built on answers is then no longer significant; value-weighted returns are not significant, so the drift appears to sit mostly in smaller stocks. Comparing a call with the same firm’s earlier calls also has support: Davis et al. (2015) find a manager-specific component in call tone, a personal tendency towards optimism or pessimism, so part of a call’s tone reflects who is speaking.
+The two columns of the combined row differ. For the original 46 companies the estimate is unchanged. The 53 company range is also calculated more cautiously, by a rule set in advance. With the study’s usual method it would be −0.51 to −0.06 (Appendix B).
 
-**Beyond word counts.** On some tasks, language models now classify financial sentiment better than word lists. [Huang, Wang and Yang (2023)](https://doi.org/10.1111/1911-3846.12832) report that FinBERT beats the Loughran–McDonald dictionary and several machine learning methods at labelling the sentiment of sentences in analyst reports. A later stage of this project may test whether such a model adds anything here; the word count stays primary because it is transparent and was fixed before any outcome was seen.
+### How big is it?
 
-**What this note adds.** The earlier studies cover broad samples. This note asks whether the two day association holds among the largest and most closely followed US firms, where prices might be expected to absorb information fastest. It does so under a preregistered design: a company-level hold-out, Holm’s adjustment across four outcomes, and standard errors that allow for shocks common to a quarter. Its baseline is four earlier calls rather than one, so each fiscal quarter counts once. Section 7’s confirmatory estimate (−0.34 pp per SD) is close in size to the estimate for answers in Druz et al. (2020), but the tone measure, the return benchmark and the controls all differ, so the comparison is indicative only.
+Small. The two day abnormal return on these calls has a standard deviation of 6.46%, so the estimate is about 5% of a normal move. The full model, including company effects, explains about 4% of the variation in returns. No analyst could see this in a single call.
 
-## 3. Data and sample
+Sorting the calls into fifths gives a more practical picture.
 
-The sample follows rules fixed before any tone outcome statistic for the 46 firms was computed, and every exclusion is logged with its reason.
+![Figure 1. Average two-day return by fifth of unexpected negativity](figures/fig1_fifths.png)
 
-**Universe.** The preregistration defined the universe as S&P 500 constituents with a market capitalisation of at least US$200bn, the FINRA mega cap threshold, at the close on the 30th of November 2026, with share classes merged. The Capital IQ Pro screen returned 53 companies; the export was hashed prior to any subsequent data being processed[^2]. A later export from the same source showed that the screen missed one eligible firm, Wells Fargo (WFC); the frozen sample was kept (section 11). An exploratory check that adds WFC, run after the confirmatory results were known, keeps the H1 estimate negative, with its Driscoll–Kraay, quarter-clustered and company bootstrap p values all below 0.05 (section 8); the 46-firm test still governs. Berkshire Hathaway (BRK) holds no quarterly earnings calls, which leaves 52[^3].
+*Figure 1. 3,162 calls held 9 November 2006 to 17 December 2025, 53 companies, repaired transcripts. Simple averages with no controls and no significance test. New descriptive analysis, added for this report.*
 
-**Why 46 firms carry the test.** Six of the 52 (Apple, Microsoft, NVIDIA, Amazon, Meta and Tesla) were used to develop the method, and their outcomes were examined in a pilot. A rule fixed in the preregistration holds all six out of the confirmatory test, leaving 46 firms[^4]. Holding them out keeps the test independent of the pilot’s outcomes, but it also means the 46 are not a random sample of mega caps. On the 30th of November 2026 the six ranked 1, 2, 3, 5, 6 and 7 in the screen and made up 43.2% of the combined market capitalisation of the 53 screened firms (44.5% if BRK is left out). Alphabet (GOOGL), ranked fourth, is in the 46. The confirmatory claim therefore covers a held-out set that excludes most of the very largest names; the all-52 analysis covers the whole frozen screen sample but is not an independent test. Both samples share calendar time and market-wide shocks such as 2008–09 and 2020, so the 46 are held out at the company level, not fully independent of the pilot.
+The most negative fifth lagged SPY by 0.42% on average, and 53.6% of those calls were followed by a relative fall. The other four fifths gained between 0.31% and 0.51%, with falls in 48% to 50% of cases. Among the original 46 companies the slope is more even: +0.53%, +0.51%, +0.09%, +0.07% and −0.52% from least to most negative. In both samples the clearest weakness is at the gloomy end. Druz et al. (2020) report the same asymmetry, with rises in negativity mattering more than falls.
 
-**Transcripts.** The primary source is the Hugging Face dataset `zcyeee/sp500-earnings-call-turns`, pinned to revision `4d654ea`. Gaps were filled from Capital IQ Pro under one rule applied to every firm: a Capital IQ transcript enters only where no kept call lies within three days of it[^5]. Of 3,091 calls, 393 come from Capital IQ; every call is tagged with its source, and a prespecified sensitivity drops the filled calls and rebuilds the tone measure without them.
+A 53.6% hit rate is a reason to read a transcript. It is a poor reason to change a rating.
 
-**Cleaning by rule.** Calls were matched to companies by the SEC CIK, with fixed predecessors; Dell Technologies’ (DELL) five calls before its 2018 listing serve only as baselines. A duplicated transcript, a mid-quarter update that is not an earnings call, and calls whose dates could not be confirmed were handled by rules fixed before any tone outcome statistic was computed[^6].
+### What happens after the first two days
 
-**From calls to estimation samples (46 firms).**
+**Table 2. Later outcomes, for one standard deviation more negative wording (95% range). Calls held January 2007 to December 2025**
 
-| Step | Calls | What drops out |
-|---|---|---|
-| Calls in the transcript files | 3,091 |  |
-| Calls with a primary Q&A tone change (ΔNeg) | 2,880 | Warm-up calls without four earlier eligible calls; Q&A sections under 200 words; stale baselines (section 4) |
-| Usable for outcomes | 2,875 | DELL’s five prelisting calls |
-| H3 and H4 sample (complete cases) | 2,874 | One call with a missing model variable |
-| H1 and H2 sample (complete cases) | 2,660 | 214 calls whose trading day of reaction is ambiguous (below); one call with a missing model variable |
+| Outcome | Prediction | 53 companies | Original 46 | Reading |
+| --- | --- | --- | --- | --- |
+| Return against SPY, days 2 to 60 (points) | Lower | +0.39 (−0.01 to +0.78) | +0.37 (−0.15 to +0.90) | Inconclusive |
+| Change in volatility (%) | Higher | −0.4 (−1.5 to +0.7) | −0.7 (−1.8 to +0.5) | Inconclusive |
+| Next quarter’s EPS surprise (basis points of price) | Lower | −0.8 (−2.9 to +1.2) | −0.3 (−2.7 to +2.1) | Inconclusive |
 
-The calls run from January 2007 to December 2025 across 76 calendar quarters. The six pilot firms add 432 transcript calls (3,523 in all for the 52), of which 408 enter every estimation sample, giving 3,068 calls for H1 and H2 and 3,282 for H3 and H4 in the all-52 sample.
+None of these supports the prediction. The drift estimate even has the wrong sign: shares did slightly better over the next three months after gloomier calls, though the range includes 0. That is no evidence of slow pricing, which is what a trading strategy would need. The volatility and earnings tests also came back inconclusive, and the earnings test had only about a third of its planned sensitivity. Adding calls up to September 2026 does not change this for any of the three outcomes or for either group of companies.
 
-**Table 1. The samples by sector and by period.** Firms, and calls in the H1–H2 and H3–H4 estimation samples (shown as H1–H2 / H3–H4).
+### How far to trust the two day result
 
-| Panel A: GICS sector | Firms (46) | Calls (46) | Firms (all 52) | Calls (all 52) |
-|---|---|---|---|---|
-| Information Technology | 15 | 875 / 879 | 18 | 1,101 / 1,105 |
-| Health Care | 8 | 503 / 519 | 8 | 503 / 519 |
-| Financials | 7 | 442 / 488 | 7 | 442 / 488 |
-| Consumer Staples | 5 | 217 / 308 | 5 | 217 / 308 |
-| Industrials | 4 | 172 / 217 | 4 | 172 / 217 |
-| Communication Services | 3 | 224 / 224 | 4 | 274 / 274 |
-| Energy | 2 | 138 / 148 | 2 | 138 / 148 |
-| Consumer Discretionary | 1 | 68 / 68 | 3 | 200 / 200 |
-| Materials | 1 | 21 / 23 | 1 | 21 / 23 |
-| **Total** | **46** | **2,660 / 2,874** | **52** | **3,068 / 3,282** |
+The sign is steady. All 17 planned checks give a negative estimate (−0.22 to −0.39), and removing any one of the 46 companies leaves it negative. The strength is less secure:
 
-| Panel B: Period | Firms (46) | Calls (46) | Firms (all 52) | Calls (all 52) |
-|---|---|---|---|---|
-| 2007–10 | 35 | 396 / 432 | 39 | 458 / 494 |
-| 2011–15 | 40 | 679 / 745 | 46 | 786 / 852 |
-| 2016–20 | 43 | 769 / 810 | 49 | 888 / 929 |
-| 2021–25 | 46 | 816 / 887 | 52 | 936 / 1,007 |
-| **Total** | **46** | **2,660 / 2,874** | **52** | **3,068 / 3,282** |
+- The study does not count the word “question” as negative, because on a call it nearly always refers to an analyst’s question. Counting it cuts the estimate to −0.22, and the range then includes zero (−0.52 to +0.07).
+- Leaving out Bank of America, Cisco or Palantir pushes two of the three significance measures just above 5%.
+- Company by company, the estimates split evenly: 21 negative and 21 positive. Only Cisco and RTX are clearly different from zero, against about two expected by chance.
 
-*Sectors are the current GICS classification from Capital IQ Pro (December 2026), while the universe is fixed at 30 November 2026; no firm is counted in more than one sector. In Panel B a firm counts in every period in which it has at least one call, so the period rows do not add up to the firm total. The 6 pilot firms are three in Information Technology, two in Consumer Discretionary and one in Communication Services. The sample’s financials flag, used in the sensitivity that drops financials, agrees with GICS for every firm. Source: notebook 14 (`table1_sector_14.csv`, `table1_period_14.csv`; 32 of 32 checks).*
+So the result describes the group on average. It should not be used to claim that tone “works” for one stock and fails for another.
 
-**Event timing.** Day 0 is the first trading session that opens after the earnings call. Where the call time is unknown but the release is verified as coming after that session’s close, the call cannot have come before the release, so day 0 is the next trading day (163 calls, flagged and dropped in a sensitivity). Where the call time is unknown and the release came before the close, or at an unknown time, the reaction day is ambiguous: those 214 calls are excluded from H1 and H2, whose windows start on day 0, and kept in H3 and H4, whose windows do not[^7]. Most firms release results after market close and hold earnings calls the same evening, so with daily prices the reaction to the Q&A cannot be separated from the reaction to the financials. That is why the models control for the earnings and revenue surprises (section 5).
+## 3. What the word count can and cannot see
 
-**Prices and consensus.** Daily adjusted closes come from Yahoo Finance, with the SPDR S&P 500 ETF (SPY) as the market benchmark. Analyst consensus for EPS and revenue comes from Capital IQ Pro: the mean estimate in force before the release (Capital IQ’s Final Est.). The earnings surprise is actual EPS minus consensus EPS, divided by the share price two trading days before day 0. The consensus values were audited against dated estimate history pages for 30 randomly drawn firm quarters; one EPS value differed, within the rule fixed before the audit[^8].
+Three different things are easily run together under the word “sentiment”. This report keeps them apart.
 
-## 4. Measuring unexpected tone
+**Table 3. Three ways of reading a call**
 
-**ΔNeg** measures how much more negative management’s language is in the Q&A than in the same firm’s recent eligible calls. It is a word count, built by fixed rules that anyone with the transcripts can reproduce.
+|  | Word count | Contextual language model | Analyst judgement |
+| --- | --- | --- | --- |
+| Question it answers | Is management using more negative words than usual? | What is the sentence about, and is it bad for the company? | Does it change the view on the stock? |
+| Strength | Transparent, repeatable, tested here on thousands of calls | Can tell a customer’s problem from the company’s own | Knows the company, the cycle and what was expected |
+| Weakness | Blind to meaning | Needs checking against human readers; can be confidently wrong | Slow, and coloured by hindsight |
+| Status in this project | Main measure, tested | In progress; covered in the next update | Illustrated in sections 4 and 5 by one model assisted reading. |
 
-**Words.** Negative words are those in the Loughran–McDonald Master Dictionary (1993–2025 release, file hash recorded), a list built for financial text, where general purpose word lists misclassify many common business terms such as *tax*, *cost* and *liability* ([Loughran and McDonald, 2011](https://doi.org/10.1111/j.1540-6261.2010.01625.x); section 2). Only management’s spoken words are counted: analysts’ questions and the operator are excluded. Safe-harbour boilerplate and pleasantries are removed from the word total. One change to the dictionary was made in Stage 3, before any market data existed: “question” and “questions” are not counted as negative, because they made up about 30% of all negative word matches in the first scoring run on the six pilot firms’ calls and in a call they almost always refer to analysts’ questions[^9]. A prespecified sensitivity puts them back.
+The dictionary is Loughran and McDonald’s (2011), built for financial text because general word lists treat “tax”, “cost” and “liability” as bad news, which remains the core of this study. Huang, Wang and Yang (2023) show that a finance trained language model, FinBERT, labels the sentiment of analyst report sentences more accurately. That makes contextual models a sensible second layer. It does not make their output a fact, and this project’s work on one is still under way (section 7). The gap matters because a call dominated by currency losses and one dominated by falling demand can receive the same score, although only the second may change the view of the business.
 
-**Unit.** The unit is the Q&A section of a call. The negative share is negative words divided by adjusted management words, as a %. A Q&A section enters only if it has at least 200 adjusted management words; shorter ones give unstable percentages. The Q&A is the primary unit because it is the least scripted part of the call and the part analysts probe[^10].
+To see what drives a score, each one can be split into the words behind it. Figure 2 does this for four calls from 2025.
 
-**Baseline.** Each firm has its own baseline tone: some managements habitually use more negative words than others. The measure therefore compares each call with the firm’s own recent history. The baseline is the mean negative share of the previous four eligible calls of the same firm, about a year, so each fiscal quarter appears once. The oldest of the four must be no more than 500 days before the current call, which allows at most one missing or ineligible quarter; otherwise the call gets no ΔNeg. A stricter 400 day version is a sensitivity. No ΔNeg is computed until four earlier eligible calls exist, so early values do not rest on shorter, noisier baselines[^11]. In the text, “recent eligible calls” is shorthand for this rule.
+![Figure 2. Words that moved the score on four calls](figures/fig2_words.png)
 
-ΔNeg = negative share of this call’s Q&A − mean negative share of the previous four eligible Q&As (percentage points)
+*Figure 2. Contributions sum exactly to each call’s unexpected negativity. Orange bars are words used less than usual. Source: study transcripts and dictionary; full list in the supporting file [`word_contributions_2025.csv`](data/word_contributions_2025.csv).*
 
-**Scaling.** Effects are reported per one standard deviation of ΔNeg, taken over the sample’s primary values: 0.211 pp for the 46 firms (2,880 values) and 0.207 pp for all 52. A one SD change is roughly the move from a typical call to a noticeably gloomier one, about one more negative word in every 470 words of management Q&A.
+- **Palantir.** “Problem” was used 9 times, against once in the previous four calls together. It accounts for the whole increase. In context: “It’s did we solve the problem.”
+- **Gilead.** 9 of the 13 negative words were “prevention”, as in HIV prevention. The dictionary marks the name of a growing market as bad news.
+- **Texas Instruments.** “Decline” appeared 24 times across the previous four calls and not once on this one. The recovery had removed the word. The caution that replaced it used words the negative list does not contain.
+- **JPMorgan.** Recession, volatility and unemployment all appear, and they mean what they say. Even here some of the 10 uses of “bad” are about “bad expenses” and “bad volatility”.
 
-**Validation.** The 20 most extreme pilot values were read in context with their baseline calls; none reflected a calculation or parsing error, and none were removed[^12]. For the 46 firms, possible errors in where the Q&A section starts are handled by a prespecified sensitivity that makes doubtful Q&A sections ineligible and rebuilds ΔNeg[^13].
+## 4. From a flag to a reason
 
-## 5. Design
+These four calls show the range of what a tone flag can mean. They are illustrations, chosen from the ten 2025 companies in section 5 after finding their results, so they are not evidence that a flag works. The comments on guidance, confidence and other themes here and in section 5 come from a reading of each Q&A, supported by quotation. For 3 of the 4 calls, analysts’ average forecasts from just before the call are compared with those about a month later. Results came out alongside the calls, so a change in forecasts cannot be credited to tone.
 
-The four hypotheses and their primary analysis were frozen prior to any share price, return, estimate or earnings data had been downloaded. Every later addition is dated and labelled; Appendix A gives the detail.
+### Texas Instruments, second quarter 2025: the caution the score missed
 
-**Four questions.** Each asks whether a ‘gloomier than usual’ Q&A goes with a different outcome, holding this quarter’s EPS and revenue surprises fixed. Each also names the rival explanation it is designed to test against[^14].
+**Unexpected negativity: −1.29 standard deviations. Two day return against SPY: −14.5%.**
 
-|  | Outcome | Predicted sign | Rival explanation |
-|---|---|---|---|
-| H1 | Abnormal return over days 0 and +1, CAR[0,+1] | Negative | Tone only repackages the numbers, so it adds nothing once the earnings surprise is controlled for |
-| H2 | Abnormal return over days +2 to +60, given CAR[0,+1] | Negative | Tone is fully priced on the announcement days |
-| H3 | Change in volatility: log of realised volatility over days +2 to +61 divided by days −61 to −2 | Positive | Market-wide volatility moved, which the same ratio for SPY controls for |
-| H4 | Next quarter’s earnings surprise, SUE(t+1) | Negative | Analysts already absorb the tone into their next forecasts |
+On paper this was TI’s least negative call of 2025. Revenue and EPS both beat consensus, and 4 of 5 end markets were recovering. Yet the first question, from Stacy Rasgon, was about management’s tone. Ross Seymore, Vivek Arya and William Stein came back to it. Arya put it sharply: “You quantified it; it wasn’t just tone.”
 
-Abnormal returns are the stock’s daily return minus SPY’s. H4 uses the consensus set just before the next quarter’s release, so it asks whether tone predicts the part of next quarter earnings that analysts did not anticipate after hearing the call.
+By Arya’s account, the chief executive had spoken in late May of growth accelerating through the year. The Q3 guide implied a slowdown to about 11%, from about 16%. Management’s explanation was that customers had probably bought ahead of tariffs:
 
-**Model.** Each outcome is regressed on ΔNeg (per one SD) with company fixed effects, so each firm is compared with itself. The same five controls enter every model: this quarter’s EPS surprise and revenue surprise (what the release already said), the abnormal return over days −60 to −2 (news and momentum before the call), the baseline negativity level (because ΔNeg mean-reverts against it) and the log length of the Q&A (because short Q&As give noisier ΔNeg). H2 adds CAR[0,+1], and H3 adds SPY’s volatility ratio.
+> “I do believe it ran a little hot. This is where I want it to be a little bit more cautious into Q3.” (Haviv Ilan, chief executive)
 
-**Inference.** Calls in the same quarter share market shocks, and a firm’s consecutive calls share baseline calls and, for volatility, overlapping windows. The primary standard errors are therefore Driscoll–Kraay (Driscoll and Kraay, 1998), which allow for common shocks and for dependence up to four quarters, with time measured in calendar quarters. Two alternatives are reported beside them: standard errors clustered by quarter, and a restricted wild bootstrap that resamples whole companies. Because four hypotheses are tested, p-values are adjusted with Holm’s method (Holm, 1979) across H1–H4; a hypothesis is supported only if its Holm-adjusted p is below 0.05 with the predicted sign. A nonsignificant result whose confidence interval still contains meaningful effects is called indeterminate, not evidence of no effect[^15].
+The debate on TI was how much of the recovery was real demand. This answer moved some of the second quarter’s strength from “cycle” to “pull-ins”, which bears directly on the following quarters’ estimates. CapEx guidance was unchanged at $5bn for 2025 and $2bn to $5bn for 2026.
 
-**Power.** Minimum detectable effects were fixed before the run from residual SDs measured on the pilot firms[^16]. Measured on this sample, the H1 test was somewhat more sensitive than planned (about 0.43 to 0.61 pp per SD, against 0.53 to 0.75 pp), and the H4 test about 1/3 as sensitive, because next quarter surprises were about 3x as dispersed as in the pilot[^17]. Appendix A.3 gives all four. These realised figures rescale the planned ones by the measured residual SDs: a descriptive calculation, not a new power analysis.
+Analysts’ forecasts did not follow the shares down. A month later, average revenue forecasts for 2025 and 2026 were each up by between 1% and 2%, helped by a second quarter that beat expectations, while EPS forecasts had moved by less than 1%. Why would higher sales bring no extra EPS? Thinner margins are one possible answer and tax or other costs are another, since the company’s July guidance left out the new US tax law. These figures cannot say which, so it is a question to check, starting with gross margin in Table 7.
 
-## 6. The pilot (exploratory)
+The negative count fell because “decline” vanished. Two simpler signals pointed the other way. The dictionary’s separate list of uncertainty words rose to 1.03% of management’s words, from an average of 0.67%, and four analysts independently challenged the change in message. Both can be measured across every call, and neither has been tested here.
 
-The pilot ran the frozen analysis on the development firms before the 46 were touched. It supported none of the four hypotheses, and its intervals were too wide to say much either way.
+### JPMorgan, first quarter 2025: a macro warning from a company in good shape
 
-Only five of the six development firms had Q&A tone changes under the pilot’s rules (Apple, Microsoft, NVIDIA, Amazon and Meta; Tesla’s calls did not qualify), giving 325 calls. With five companies, the pilot was never expected to be decisive; it was labelled exploratory before it ran[^18]. All four Holm-adjusted p values were 1.00. The H1 estimate was +0.14 pp per SD of ΔNeg, with a 95% interval from −0.76 to +1.03 pp, nearly four times as wide as the confirmatory interval later turned out to be[^19].
+**Unexpected negativity: +3.10 standard deviations, the largest of the 40 calls examined. Two day return against SPY: +0.6%.**
 
-Two unadjusted patterns stood out, and both were treated as questions, not findings:
+The call took place 9 days after the April 2025 tariff announcements. Asked about credit, Jamie Dimon relayed the bank’s own economists: “They think it’s about 50/50 for a recession.” The prepared remarks backed up the words. The bank gave the downside scenarios more weight, lifted the average unemployment rate in its loan loss reserve to 5.8% from 5.5%, and took “a cautious stance on the investment banking outlook”.
 
-- NVDA’s own H1 slope was positive, +1.42 pp per SD (p = 0.037), one of 20 firm-level slopes.
-- H2 excluding 2008–10 was negative, −1.65 pp per SD (p = 0.011), one of 38 sensitivity estimates.
+The bank’s own numbers did not deteriorate. The reserve build was, in management’s words, not driven “to any meaningful degree” by actual credit performance. Guidance for net interest income excluding Markets stayed at about $90bn, and for card charge offs at about 3.6%. Guidance for total net interest income rose to about $94.5bn from $94bn, but management expected most of the increase to be offset in other income. Asked whether clients were drawing down credit lines, Jeremy Barnum said: “no, at least not yet”.
 
-With that many estimates, one or two p values below 0.05 are expected by chance[^20]. Rather than test either pattern on the pilot firms, which had produced it, the project registered two general questions for the 46 firms on the same day: whether H1 slopes differ across companies (S2) and whether the H2 slope differs in 2008–10 (S1). Neither is a test of NVDA, which is not in the 46. Section 9 reports them.
+The gloom was about the economy. For a JPMorgan model it argued for scenario work on reserves and investment banking fees, and gave little reason to cut the base case. Analysts’ forecasts fit that reading: a month later, the averages for 2025 and 2026 revenue and EPS had each moved by less than 1%. It may have had more to say about lenders with weaker borrowers. The shares ignored it over 2 days and beat SPY by 5.9% over the following 59 trading days.
 
-## 7. Main results: all 52 firms and the confirmatory test
+### Palantir, third quarter 2025: vocabulary, and a warning about it
 
-Across all 52 firms, a Q&A one standard deviation more negative than the firm’s recent eligible calls is associated with a two day abnormal return 0.28 pp lower. This figure includes the 6 pilot firms and is not significant after adjusting for four tests (Holm p 0.060). In the preregistered test on the 46 held-out firms, which governs our conclusions, the figure is −0.34 pp (Holm p 0.022). The evidence on later drift, volatility and next quarter earnings is indeterminate in both samples.
+**Unexpected negativity: +1.60 standard deviations. Two day return against SPY: −8.6%.**
 
-**Table 2. Tone and outcomes, per one SD of ΔNeg.** The 46 firm column is the preregistered confirmatory test; the all-52 column is not an independent test, because it includes six firms whose outcomes were examined in the pilot. 95% Driscoll–Kraay intervals; Holm across H1–H4 within each column.
+Management raised full year revenue guidance to between $4.396bn and $4.400bn after 63% growth, and spoke with more swagger than caution. The words that raised the score were “problem” (customers’ problems), “controversial” (its defence and immigration work) and “adversaries” (America’s).
 
-| Outcome | All 52: descriptive (includes the 6 pilot firms), effect (95% CI) | Holm p (bootstrap p) | 46 held-out: confirmatory (governs all claims), effect (95% CI) | Holm p (bootstrap p) |
-|---|---|---|---|---|
-| H1 two day return | −0.28 pp (−0.51 to −0.06) | 0.060 (0.055) | **−0.34 pp (−0.59 to −0.10)** | **0.022 (0.028)** |
-| H2 drift, days +2 to +60 | +0.44 pp (+0.04 to +0.84) | 0.090 (0.024) | +0.37 pp (−0.15 to +0.90) | 0.49 (0.054) |
-| H3 volatility ratio | −0.5% (−1.6 to +0.6) | 0.72 (0.17) | −0.7% (−1.8 to +0.5) | 0.52 (0.085) |
-| H4 next-quarter surprise | −0.4 bp (−2.7 to +2.0) | 0.74 (0.69) | −0.3 bp (−2.7 to +2.1) | 0.81 (0.77) |
-| Calls (H1, H2 / H3, H4) | 3,068 / 3,282 |  | 2,660 / 2,874 |  |
+The shares then fell 8.6% against the market in 2 days and a further 24.4% over the next 59 trading days. Forecasts went the other way. The company had raised its 2025 revenue guidance by about 6%, and a month after the call analysts’ average forecasts for 2026 were about 11% higher for revenue and 18% higher for EPS. A backtest would record this as a success for the signal, and that would be a mistake. Nothing negative was said about the business in the words that triggered the flag, and there is no evidence that they were why the shares fell. A tone screen that nobody reads will collect coincidences like this and count them as skill. Palantir is also 1 of the 3 companies whose removal weakens the main result.
 
-Source: notebooks 10 and 11[^21].
+### American Express, first quarter 2025: worried questions, steady answers
 
-**H1, the two day reaction (supported in the confirmatory test).** The 46-firm interval excludes 0, and its far end is −0.59 pp. The estimate is small next to how much these stocks move: the raw standard deviation of the two day abnormal return is 6.46%, so the estimate is about 5% of that standard deviation[^22]. The controls already include the EPS and revenue surprises, so the estimate is the association beyond the headline numbers, not a measure of how much the Q&A itself moved the price. The three inference methods agree at the 5% level (Driscoll–Kraay p 0.0055, quarter-clustered 0.018, company bootstrap 0.028). In the all-52 sample, the estimate has the same sign but is weaker and not significant after Holm, and the three methods disagree (Driscoll–Kraay 0.015, quarter-clustered 0.037, bootstrap 0.055).
+**Unexpected negativity: +1.29 standard deviations. Two day return against SPY: −1.9%.**
 
-**H2, drift after the announcement (indeterminate).** The 46-firm interval runs from −0.15 to +0.90 pp. It includes 0, includes positive values, and contains no negative value beyond −0.15 pp. The prediction gave a sign, not a size, so the result is read as indeterminate under the preregistered rule rather than as a refutation. All 18 sensitivity estimates for H2 are positive[^23]. In the all-52 sample, the interval lies above zero (unadjusted Driscoll–Kraay p 0.030; Holm 0.090): a descriptive sign opposite to the prediction, not evidence of a reversal.
+“Unemployment” came up 9 times in management’s answers and “delinquency” 8 times, largely because analysts kept returning to credit. The answers were firm: spending in early April was in line with Q1, delinquency among newer customers was about 30% lower than for the same group in 2019, and guidance held at 8% to 10% revenue growth and EPS of $15.00 to $15.50. That guidance already assumed a peak unemployment rate of about 5.7% in the reserve calculation. Stephen Squeri also ruled out a retreat on investment:
 
-**H3, volatility (indeterminate).** The 46-firm interval runs from −1.8% to +0.5% of the volatility ratio. A rise in volatility after gloomier calls, as predicted, is not supported, and rises above about 0.5% fall outside the interval.
+> “I’m not going to pass up good opportunities to invest for the future just to hit a number.”
 
-**H4, next quarter’s earnings surprise (indeterminate, not a precise zero).** The 46-firm interval runs from −2.7 to +2.1 bp of price. Next quarter surprises were about 3x as dispersed as the pilot suggested, so, with the planned figures rescaled by the measured residual SD, this test could reliably detect only effects of roughly 3.2 to 4.6 bp, against a planned 1.1 to 1.6 bp (a descriptive calculation; Appendix A.3). Negative effects of up to about 2.7 bp remain compatible with the data. The result says little either way about whether analysts fully absorb management’s tone.
+A word count of the answers partly measures the questions. The useful observation is that management named its key risk, white collar unemployment, quantified the assumption, and kept its spending plans. An analyst could monitor each of those next quarter. The shares beat SPY by 6.3% over the next 59 trading days.
 
-**Reading the two samples together.** The two day association has the same sign in both samples and is weaker when the 6 pilot firms are included. That is consistent with a weaker or noisier association among the 6 pilot firms, NVDA especially (section 8), but the all-52 sample was not designed to test that. No materiality threshold was set in advance, so the note reports intervals and does not claim that effects of any size are ruled out.
+## 5. Ten companies with the most unusual tone
 
-## 8. How robust is H1? (exploratory checks)
+### The 2026 list
 
-The negative sign of the H1 estimate survives every check. Whether it stays significant after Holm’s adjustment depends partly on the choice of measure and on any one of three companies, so the confirmatory result is best described as moderately robust. Every p value in this section is unadjusted and exploratory; none of these checks is a new test or changes the result in section 7.
+The ranking averages each company’s unexpected negativity over its calls held January to September 2026. The five highest and five lowest are listed with no substitutions, and the call examined is each company’s most extreme one in the direction that put it on the list.
 
-**Correction of record.** After the first confirmatory run, a conversion error was found and fixed, and the corrected rerun is the run of record (Appendix B.1). The first run gave −0.37 pp per SD (Holm p 0.019); the corrected run gives −0.34 pp (Holm p 0.022).
+The second group is called “least negative” because the score counts negative words only. It is also measured against each company’s own past. JPMorgan and Palantir were the two most negative companies in 2025, so part of their low score in 2026 is a return to normal.
 
-**Prespecified sensitivities.** H1 was reestimated under 14 prespecified changes and 3 data quality checks (Appendix A.4). All 17 estimates are negative, from −0.22 to −0.39 pp per SD, and 16 of 17 have a Driscoll–Kraay p below 0.05[^24]. Two deserve a sentence each:
+Table 4. Tone and share price, calls held January to September 2026
 
-- **Counting “question” as negative** is the one exception: −0.22 pp (95% CI −0.52 to +0.07; p = 0.14). The exclusion was fixed in Stage 3, before any market data existed, because the word mostly refers to analysts’ questions rather than management’s mood. Still, a reader should know that about 1/3 of the estimate depends on it.
-- **Excluding 2008–10** gives −0.29 pp (p = 0.039), so the result does not rest on the financial crisis. Its quarter-clustered p is 0.067.
+| Company | Average unexpected negativity, 2026 (SD) | Call examined | That call (SD) | Two-day return vs SPY | Days 2 to 60 vs SPY | What moved the score |
+| --- | --- | --- | --- | --- | --- | --- |
+| Most negative |  |  |  |  |  |  |
+| Philip Morris | +1.29 | Q1 2026, 22 April | +2.13 | +9.6% | +9.9% | Flavour bans, past currency losses, figures of speech |
+| Mastercard | +0.94 | Q1 2026, 30 April | +1.80 | −7.0% | +10.3% | Middle East conflict |
+| Exxon Mobil | +0.85 | Q1 2026, 1 May | +1.42 | −0.3% | +1.6% | Strait of Hormuz, damaged plants in Qatar |
+| Amgen | +0.73 | Q4 2025, 3 February | +2.78 | +10.3% | −16.1% | Mostly medical vocabulary |
+| Johnson & Johnson | +0.60 | Q4 2025, 21 January | +1.09 | −1.5% | +4.2% | Talc litigation, clinical vocabulary |
+| Least negative |  |  |  |  |  |  |
+| Eli Lilly | −1.62 | Q2 2026, 5 August | −1.86 | +7.1% | +15.0% | Trial vocabulary from 2025 dropped out |
+| JPMorgan | −0.94 | Q4 2025, 13 January | −1.73 | −4.5% | +2.9% | “Recession” and “unemployment” dropped out |
+| Thermo Fisher Scientific | −0.67 | Q2 2026, 23 July | −1.06 | +9.1% | +16.6% | Fewer negative words, demand picking up |
+| Palantir | −0.60 | Q1 2026, 4 May | −0.93 | −10.7% | −7.1% | Vocabulary, several words about competitors |
+| Apple | −0.48 | FQ3 2026, 30 July | −1.08 | −11.3% | +11.7% | Only 1 negative word |
 
-The quarter-clustered p is below 0.05 in 15 of the 17.
+SD = standard deviations of 0.2112 points. Days 2 to 60 are trading days. Amgen’s place rests on one call; its April call was less negative than usual. 7 of the 10 examined calls followed a beat on both EPS and revenue consensus. JPMorgan missed both, with EPS reduced by the Apple Card reserve. Exxon Mobil missed slightly on revenue and Johnson & Johnson’s EPS was in line.
 
-![Figure 2. H1 under the 17 prespecified checks, 46 firms](../../expansion_53_companies/outputs_14_exhibits/fig3_h1_sensitivities_14.png)
+Tone and return were not related across these calls. Over the 15 calls on each side, the five most negative companies averaged +0.3% against SPY over two days and the five least negative +1.3%. Over days 2 to 60 the averages were +3.8% and +4.5%. Both gaps run in the direction of the main result, but across the 30 calls the correlation between tone and the two day return was +0.07. The two highest scores in the table, Amgen and Philip Morris, came with rises of about 10%. 30 calls are too few to test anything. Appendix F shows all of them.
 
-Figure 2. H1 under the 17 prespecified checks, 46 firms. Points are slopes of the two day abnormal return on ΔNeg per one SD, in pp; bars are unadjusted 95% Driscoll–Kraay intervals. Only the row that counts “question” as negative has an interval that crosses 0[^25].
+![Figure 3. Tone and two day return, 30 calls held January to September 2026](figures/fig3_thirty_calls_2026.png)
 
-**Leaving out one company at a time.** This check was planned after the confirmatory and all-52 results were known, with its reading rule fixed before any leave-one-out number existed[^26]. In the 46 firms, every one of the 46 deletions keeps a negative slope with a Driscoll–Kraay p below 0.05 (slopes −0.25 to −0.39 pp), so under the fixed rule the result is “not driven by one company”. Leaving out Bank of America, Cisco or Palantir moves the company bootstrap and quarter-clustered p-values just above 0.05. In the all-52 sample, leaving out NVDA, whose own slope is the most positive of the 48 firm slopes estimated there (+1.85 pp per SD; the four firms with fewer than 20 calls have none), moves the estimate from −0.28 to −0.31 pp. Appendix B.2 gives the detail.
+*Figure 3. All 30 usable calls of the ten companies, January to September 2026.*
 
-**Company-by-company slopes.** Estimated separately for the 42 companies with at least 20 calls, the slopes are noisy: 21 are negative and 21 positive, and only Cisco and RTX have intervals that exclude 0, against 2.1 expected by chance. The preregistered test of equal slopes (S2, section 9) does not reject (bootstrap p 0.29); a descriptive heterogeneity statistic that was not a planned test gives a lower p (Cochran’s Q p = 0.025). So the data neither show that a few firms drive H1 nor rule out real differences between firms (Appendix B.3).
+### Four case studies
 
-**Adding Wells Fargo.** The screen missed one eligible firm, WFC (section 3). It was added as an exploratory check after the confirmatory results were known, with its settings and reading rule fixed prior to any WFC tone, return or outcome value was computed or any pooled regression run, and run once. The test on the 46 firms still governs the claim. WFC adds 60 calls from 2010 to 2025; its earlier calls had no Q&A to measure. On the 46 firms plus WFC, the H1 estimate stays negative and below 0.05 under all three methods: −0.37 pp per SD (95% CI −0.61 to −0.12; Driscoll–Kraay p 0.004; quarter-clustered p 0.012; company bootstrap p 0.018; Holm p 0.015, quoted only for comparison with section 7, not as a test), against −0.34 pp for the 46. Each sample is scaled by its own ΔNeg SD (0.2112 pp for the 46, 0.2119 pp with WFC), so the two are close but not in identical units. In the all-52 sample, which includes the pilot firms and is descriptive, adding WFC moves the estimate from −0.28 to −0.31 pp. Its Holm p of 0.041 (0.060 without WFC) is likewise quoted only for comparison, not as a new test. H2 to H4 keep their signs and remain indeterminate. WFC’s own slope is −1.23 pp per SD of the pooled sample’s ΔNeg (95% CI −2.19 to −0.27; Newey–West p 0.013; 60 calls). It is more negative than the pooled slope, which is why adding WFC moves the pooled estimate down, but as one firm’s unadjusted estimate it is descriptive.
+The two highest and two lowest companies on the list each get a closer look. In every case the results came out just before the call, so the share price reaction cannot be credited to tone.
 
-**Table 3. H1 with and without Wells Fargo, per one SD of ΔNeg.** Only the 46-firm row is the pre-registered test; the other rows are quoted for comparison. Effects are in percentage points of the two day abnormal return, with 95% Driscoll–Kraay intervals. Holm adjusts across H1–H4 within each sample.
+#### Philip Morris, 22 April 2026: U.S. ZYN growth depends on products it cannot sell yet
 
-| Sample | Status | Firms | Calls | H1 effect, pp per SD (95% CI) | Driscoll–Kraay p | Company bootstrap p | Holm p |
-|---|---|---|---|---|---|---|---|
-| 46 firms | Confirmatory | 46 | 2,660 | −0.34 (−0.59 to −0.10) | 0.0055 | 0.028 | 0.022 |
-| 46 + WFC | Exploratory | 47 | 2,720 | −0.37 (−0.61 to −0.12) | 0.0038 | 0.018 | 0.015 |
-| All 52 | Descriptive | 52 | 3,068 | −0.28 (−0.51 to −0.06) | 0.015 | 0.055 | 0.060 |
-| All 52 + WFC | Descriptive | 53 | 3,128 | −0.31 (−0.54 to −0.07) | 0.010 | 0.035 | 0.041 |
+**Result.** Adjusted diluted EPS was $1.96, above the company’s own forecast of $1.80 to $1.85, and both EPS and revenue beat consensus. Organic net revenue grew 2.7%, where management had expected it to be broadly flat. IQOS and pricing made the difference. US ZYN shipments fell 23.5% as distributors ran down stock, while the volume bought by consumers rose about 10%.
 
-Source: notebook 16[^38].
+**What moved the score.** “Disruption” and “difficult” (4 uses each) and “lose” and “losses” (3 each) added the most. “Disruption” was about flavour bans in Poland and Hungary, Ukraine and Japan’s tax rise. All three uses of “lose” were figures of speech, such as “lose track”, and “losses” were currency losses in 2025. The words that carried news were “problem” and “limitation”.
 
-## 9. The two pilot motivated questions (secondary)
+**What management said.** Gerald Pascarelli (Needham) asked whether the move to stronger pouches would help ZYN Ultra. The CFO named the gap directly: ZYN has nothing above 6 milligrams in the U.S. and few flavours.
 
-Neither pilot motivated question finds support in the 46 firms: both secondary tests are indeterminate. They form their own Holm family of two and do not affect H1–H4[^27].
+**Guidance.** Organic growth guidance for 2026 was held at 5% to 7% for net revenue and 7% to 9% for operating income. Adjusted diluted EPS moved from $8.38 to $8.53 in February to $8.36 to $8.51, a change due to currency alone.
 
-| Question | Estimate | Driscoll–Kraay p | Bootstrap p (by quarter) | Holm p | Reading |
-|---|---|---|---|---|---|
-| S1: does the H2 slope differ in 2008–10? | 2008–10 minus other years: −0.72 pp per SD (95% CI −1.51 to +0.07) | 0.072 | 0.19 | 0.38 | Indeterminate |
-| S2: do H1 slopes differ across companies? | Wald statistic 53.5 on 41 restrictions (42 firms) | — (asymptotic p 0.091) | 0.29 | 0.38 | Indeterminate |
+**The debate.** Is US ZYN losing ground to stronger and fruitier pouches, or only waiting for approval of ZYN Ultra? The CFO put consumer volume growth at 5% to 6% in the latest week, against 10% for the quarter. The forecast line to check is US smoke-free revenue in the second half.
 
-**S1.** The 2008–10 window holds 331 of the 2,660 H2 calls. The point estimate says the post announcement slope was lower in the crisis years: −0.24 pp per SD then, against +0.49 pp in other years. Neither slope is distinguishable from zero, and the difference is not significant. The pilot pattern that motivated S1 was a negative H2 slope outside 2008–10; in the 46 firms the slope outside those years is positive, so the pattern did not repeat in direction. The test was designed to detect only large differences: about 2.1 pp at 80% power with Holm’s first-step α of 0.025, or 2.9 pp allowing for common shocks[^28].
+**What followed.** The shares beat SPY by 9.6% over two days and by a further 9.9% over days 2 to 60. The most negative company on the list had one of its best reactions, the opposite of the average pattern. Analysts barely moved and a month later their average EPS and revenue forecasts for 2026 and 2027 were all higher by less than 1%, so the rise in the shares was not matched by a similar change in forecasts.
 
-**S2.** The test asks whether the 42 companies with at least 20 calls share one H1 slope. Its p value comes from a bootstrap that resamples whole quarters, because with 41 restrictions the usual asymptotic test overrejects. Equal slopes are not rejected. The planned test could detect a spread in company slopes (their SD) of about 0.9 pp, or 1.3 pp allowing for common shocks. Section 8 gives the descriptive heterogeneity measures.
+#### Mastercard, 30 April 2026: travel spending slowed sharply in April
 
-## 10. Discussion
+**Result.** Net revenue grew 12% and adjusted EPS 18%, both before currency, and both beat consensus. Value-added services grew 18% ([release](https://www.sec.gov/Archives/edgar/data/1141391/000114139126000029/ma03312026-exx991xearnings.htm)).
 
-How big is −0.34 pp? Small next to how much these stocks move. The two day abnormal return has a raw standard deviation of 6.46%, so a Q&A one standard deviation gloomier than usual goes with a reaction of about 5% of that standard deviation. On any one call it is far smaller than the typical move, and it can be detected only across thousands of calls. This note does not test whether it could be traded. Transaction costs, when the call falls relative to the close, and position sizing are all outside its scope.
+**What moved the score.** “Conflict” was used 9 times, against none in the four earlier calls, and accounts for about half of the rise. It refers to the Middle East and its effect on travel. “Threat” (5) and “fraud” (4) mostly describe security products Mastercard sells.
 
-What the result does show is that, at the announcement, management’s tone in the Q&A goes with the price reaction beyond what the EPS and revenue surprises explain. The estimate is close in size to what Druz et al. (2020) report for a broad sample of US firms (section 2), which fits the idea that how management answers carries some news even for the most closely followed companies. It does not show whether that news is priced in full by day +1. The drift test is indeterminate: its interval runs from −0.15 to +0.90 pp, and the point estimate is positive, the opposite of the prediction. The data fit both no drift and a small reversal, and they do not show the slow pricing a trading strategy would need. Saying the tone is “fully priced” is a higher claim than the test can show.
+**What management said.** Darrin Peller (Wolfe Research) asked how to adjust cross-border growth for the holidays and the portfolio changes. Sachin Mehra, the CFO: “Because that 8% number that you see there going down to 2% growth is driven by primarily 3 things. Number one, conflict, number two, portfolio shifts, number three, the timing of Easter, right, and Ramadan.”
 
-Next quarter’s earnings surprise shows no clear association with tone. One reading is that analysts hear the same call and fold its tone into their forecasts, so little of it is left in the surprise. Another is that a word count is too coarse to pick up the specific concerns that later show up in earnings. The test cannot tell these apart. It also had about 1/3 of its planned sensitivity, because next quarter surprises were about 3x as dispersed as in the pilot, and its interval still allows negative effects of up to about 2.7 bp of price.
+**Guidance.** Net revenue growth for 2026, before currency, was held at the high end of low double digits. Operating expense growth moved up slightly, from the low end of low double digits in January to low double digits. Second quarter revenue growth was guided to the low end of low double digits.
 
-The two samples point the same way, with a difference worth noting for anyone who covers the largest names. Adding the 6 pilot firms weakens the two day estimate from −0.34 to −0.28 pp and takes it above Holm’s threshold. NVDA’s own slope is the most positive of the 48 estimated in the all-52 sample (+1.85 pp per SD), and dropping it brings the all-52 estimate to −0.31 pp, in an exploratory check that leaves the confirmatory result unchanged. The association may be weaker, or at least noisier, among the very largest firms, though the all-52 analysis was not designed to test that.
+**The debate.** Cross-border travel growth fell from 8% in the first quarter to 2% in the first 4 weeks of April. How much of that will reverse? The full year guidance assumes the conflict ends in the second quarter. The portfolio changes “will stay with us for quarters”, in Mehra’s words, so that part should last longer. The forecast line to check is cross-border assessments.
 
-In practice, an unusually negative Q&A is a reason to go back to the transcript and read what management was asked and what it would not commit to. On this evidence it is not a signal to trade on by itself.
+**What followed.** The shares fell 7.0% against SPY over two days, then beat it by 10.3% over days 2 to 60. The first move fits the average pattern and the second more than reversed it. Analysts did not cut their forecasts. A month later their average EPS and revenue forecasts for 2026 and 2027 were all higher, by less than 0.5%.
 
-Preregistration shaped what this note can claim. The pilot on the development firms supported none of the four hypotheses. A conversion error found after the first confirmatory run forced a corrected rerun, which moved the estimate from −0.37 to −0.34 pp. The all-52 analysis, which the note presents first, came out weaker than the held-out test. Each of these results is reported, and the confirmatory claim rests on a test whose rules were fixed before any outcome for the 46 firms was seen.
+#### Eli Lilly, 5 August 2026: strong volumes, with lower prices ahead
 
-## 11. Limitations
+**Result.** Revenue grew 48% to $23bn. Non-GAAP EPS was $8.38 after a $3.03 charge for acquired research. Both beat consensus. Volume rose 60% and realised prices fell 13%. Mounjaro and Zepbound together brought in $14.9bn.
 
-Six limitations matter most.
+**What moved the score.** The Q&A had 6 negative words in 3,816. Part of the fall comes from the comparison. The August 2025 call discussed trial results with words such as “disclosed”, “discontinuation” and “adverse”, and these dropped out.
 
-1. **Association, not cause.** Most firms release results after the close and hold the call the same evening, so with daily prices the reaction to the Q&A cannot be separated from the reaction to the release. The models control for the EPS and revenue surprises, but not for guidance or other content of the release, which remain possible confounders. The models explain little of the variation in returns (R² about 4% for H1, including the company effects), as expected for event returns.
-2. **Who is in the sample.** Firms were chosen for being mega caps in November 2026, so the results describe the history of companies that became very large, not the market. The 46 firms are held out at the company level only: they share calendar time, and the 2008–09 and 2020 shocks, with the pilot firms, and they exclude most of the very largest names. The sample comes from one Capital IQ screen as of the 30th of November 2026. A later export from the same source showed that the screen missed one eligible firm, WFC (about US$244bn), for reasons we could not establish. We kept the frozen sample. An exploratory check that adds WFC as a 47th firm, with its rules fixed in advance, keeps the H1 estimate negative, with its Driscoll–Kraay, quarter-clustered and company bootstrap p values all below 0.05 (section 8). It was run after the confirmatory results were known, so it cannot strengthen the confirmatory evidence.
-3. **How fragile the one supported result is.** The sign of H1 survives every check, but significance after Holm’s adjustment depends partly on counting “question” as neutral (with it counted, −0.22 pp, p = 0.14) and on any one of three companies (Bank of America, Cisco or Palantir). Those checks are exploratory and unadjusted.
-4. **What a word count can see.** ΔNeg counts vocabulary, not meaning, and handles negation only for positive words. The baseline is the firm’s own recent calls, not the speaker’s, so a change of CEO or CFO can move ΔNeg without any change in outlook. Calls dominated by litigation, regulation or currency effects can also score more negative without more pessimism about the business.
-5. **Power.** The H4 test had about 1/3 of its planned sensitivity, because next quarter surprises were about 3x as dispersed as in the pilot. S1 and S2 could detect only large differences. Indeterminate results are therefore not evidence of no effect, and no materiality threshold was set in advance.
-6. **Data.** Transcripts come from two sources (393 of 3,091 calls from Capital IQ), the consensus audit covered 30 firm quarters, and 214 calls with an ambiguous reaction day are excluded from H1 and H2. Licensing prevents sharing transcript text, so others can rerun the code and check the tone scores but must obtain the transcripts themselves.
+**What management said.** Umer Raffat (Evercore) asked whether Zepbound’s higher net price would last now that CVS covers it again. Lucas Montarce, the CFO: “So expect that price will actually go down for sure because of this, but it’s very much embedded in our guide and it’s basically reset on, again, our expectations.” The word list finds nothing negative in that answer.
 
-## 12. Conclusion
+**Guidance.** Revenue for 2026 rose to $85bn to $87bn, from $82bn to $85bn in April. The non-GAAP performance margin rose to 49% to 50.5%, from 47% to 48.5%. Non-GAAP EPS went from $35.5 to $37 to a range of $35.5 to $36.5, after absorbing the $3.03 research charge.
 
-Across all 52 US mega caps, including the 6 used to develop the method, a management Q&A gloomier than the firm’s recent calls went with a lower two day abnormal return (−0.28 pp per one-SD rise in ΔNeg; Holm p 0.060), a descriptive estimate. Among the 46 held-out firms, which carry the claim, the association was stronger, beyond what the earnings and revenue surprises explain: −0.34 pp (95% CI −0.59 to −0.10; Holm p 0.022). It is the only one of the four preregistered hypotheses that the data support. The association is about 5% of the standard deviation of two day abnormal returns (6.46%), keeps its sign under every check, and its significance after adjustment rests partly on one measurement choice and on any one of three firms.
+**The debate.** Can volume keep outrunning price as access widens, and can Foundayo, the new pill, speed up after a slow start? The forecast lines to check are U.S. net price and Foundayo revenue, which was $98mn in its first quarter.
 
-The study does not detect the predicted drift. The drift estimate is indeterminate and its point estimate positive; the volatility and next quarter earnings results are indeterminate too, the latter from a test with less power than planned. The two day estimate is similar in size to what earlier work reports for US stocks in general, which is consistent with changes in management’s tone carrying news beyond the headline numbers even for the most closely followed firms.
+**What followed.** The shares beat SPY by 7.1% over two days and by a further 15.0% over days 2 to 60. That fits the average pattern, but a large beat and raised guidance arrived at the same time and are the more likely reason. A month later analysts’ average forecasts were clearly higher: EPS by about 6% for 2026 and 5% for 2027, and revenue by about 3% for both years.
 
-The most direct next tests are calls after 2025, which none of the analyses has seen; intraday prices, to separate the Q&A from the release; and a baseline built on the same executives rather than the same firm.
+#### JPMorgan, 13 January 2026: calm words around a large rise in costs
 
-## Sources
+**Result.** Net income was $13bn and EPS $4.63, or $5.23 before a $2.2bn reserve for the Apple Card portfolio. EPS and revenue both missed consensus. Managed revenue grew 7%, with Markets revenue up 17% and investment banking fees down 5% ([release](https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/quarterly-earnings/2025/4th-quarter/d868c7ef-1670-465d-ba75-c2b36ddbcc6b.pdf)).
 
-The numbered notes cite files in this repository, [imdaadeen/nlp-earnings-call-analyser](https://github.com/imdaadeen/nlp-earnings-call-analyser). E/ stands for expansion_53_companies/, and the preregistration is [docs/methodology/stage5_preregistration_v3.1_FROZEN.md](../methodology/stage5_preregistration_v3.1_FROZEN.md). Tracker rows and Decisions refer to the decision log in the private working repository, which is not published; notes marked *(not published)* cite files that stay there because they hold per-call or licensed data. Transcripts and licensed market data are not in this repository ([DATA.md](../../DATA.md)).
+**What moved the score.** The low score comes from words that disappeared. “Volatility”, “unemployment”, “downturn” and “recession” were all used in the 2025 calls and not in this one. The Q&A still had 52 negative words, several of them in answers about proposed limits on credit card interest rates.
+
+**What management said.** John McDonald (Truist) asked what a cap on credit card rates would mean. Jeremy Barnum, CFO: “And in a world where price controls make it no longer a good business, that would present a significant challenge clearly” ([transcript](https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/quarterly-earnings/2025/4th-quarter/jpm-4q25-earnings-call-transcript.pdf)).
+
+**Guidance.** Net interest income excluding Markets for 2026 was held at about $95bn. Adjusted expense was guided to about $105bn. In October management had called a consensus of about $100bn “a little bit low”. The card charge-off rate was put at about 3.4%, from about 3.3% for 2025.
+
+**The debate.** Will about $9bn of extra expense earn its return? Mike Mayo (Wells Fargo) asked for more detail, and Jamie Dimon replied that shareholders would have to trust him. The forecast line to check is 2026 expense, then card revenue if a rate cap became law.
+
+**What followed.** The shares fell 4.5% against SPY over two days, then beat it by 2.9% over days 2 to 60. A calm score came with a miss and a fall, against the average pattern. By early February analysts’ average forecasts for 2026 and 2027 had still risen, by between 2% and 3% for EPS and between 1% and 2% for revenue. The higher cost guidance did not lead them to expect lower earnings.
+
+### The other six calls
+
+These shorter readings cover every passage in the Q&A that contains a negative word.
+
+Table 5. Short readings, 2026
+
+| Company and call | What the words were about | Reading |
+| --- | --- | --- |
+| Exxon Mobil, 1 May | The closed Strait of Hormuz, damaged gas plants in Qatar and a possible limit on exports | Investigate: how long will the Qatar plants be out? |
+| Amgen, 3 February | Mostly medical: disease burden, weight loss, prevention. One answer covered a request to withdraw Tavneos | Disregard the score, apart from Tavneos |
+| Johnson & Johnson, 21 January | Talc litigation and clinical vocabulary | Investigate: the cost of the talc cases |
+| Thermo Fisher Scientific, 23 July | 4 negative words, against 9 to 16 in the four earlier calls. Management described demand picking up | Supports the thesis |
+| Palantir, 4 May | 17 negative words, several about competitors. “Our biggest problem” was too much U.S. demand | Disregard the score |
+| Apple, 30 July | 1 negative word, while analysts asked about supply limits, memory costs and slower growth in the September quarter | Investigate: supply and memory costs |
+
+### Checks on the 2026 list
+
+Scaling each company by its own variability would replace Johnson & Johnson with UnitedHealth and Palantir with Meta. Ranking on net tone, which also counts positive words, would change more: Dell and CrowdStrike become the two most negative, and Philip Morris drops to 26th. Mastercard and Amgen are in the most negative five under every version, and Eli Lilly and Thermo Fisher in the least negative five. Those four are the sturdier names. Philip Morris leads the list only when negative words are counted alone.
+
+### The same rule applied to 2025
+
+#### How they were chosen
+
+The ranking uses each company’s average unexpected negativity over its 2025 calls. The call examined for each company is its single most extreme one in the direction that put it on the list.  Appendix F gives the full rule, which was saved before the ranking was calculated.
+
+The second group is not called “most positive”. A low score means fewer negative words than usual, which is a weaker statement. On a measure that also counts positive words, Texas Instruments ranks 10th most negative of the 53, and Nvidia, on the negative list here, comes out better than its own average.
+
+**Table 6. Tone and share price, calls held in 2025**
+
+| Company | Average unexpected negativity, 2025 (SD) | Call examined | That call (SD) | Two-day return vs SPY | Days 2 to 60 vs SPY | What moved the score |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Most negative** |  |  |  |  |  |  |
+| JPMorgan | +1.13 | Q1 2025, 11 April | +3.10 | +0.6% | +5.9% | Economy, credit risk |
+| Palantir | +0.94 | Q3 2025, 3 November | +1.60 | −8.6% | −24.4% | Vocabulary |
+| Palo Alto Networks | +0.63 | FQ3 2025, 20 May | +1.64 | −2.5% | −14.4% | Mostly vocabulary |
+| American Express | +0.58 | Q1 2025, 17 April | +1.29 | −1.9% | +6.3% | Analysts’ credit questions |
+| Nvidia | +0.49 | FQ1 2026, 28 May | +1.10 | 0.0% | +20.3% | China export limits, vocabulary |
+| **Least negative** |  |  |  |  |  |  |
+| Philip Morris | −0.99 | Q3 2025, 21 October | −1.58 | −0.1% | +7.8% | Earlier supply and illicit-trade topics dropped out |
+| Gilead | −0.71 | Q2 2025, 7 August | −0.89 | +8.6% | −5.1% | Launch optimism; “prevention” miscounted |
+| Johnson & Johnson | −0.55 | Q2 2025, 16 July | −2.02 | +4.2% | +9.9% | Fewer words about challenges and litigation |
+| Texas Instruments | −0.52 | Q2 2025, 22 July | −1.29 | −14.5% | −8.6% | “Decline” vanished |
+| Amgen | −0.51 | Q4 2024, 4 February | −1.10 | +2.5% | +1.1% | “Loss” (weight loss) vanished |
+
+*SD = standard deviations of 0.2112 points. Days 2 to 60 are trading days. All ten examined calls followed a beat on both EPS and revenue consensus.*
+
+![Figure 4. Tone and two-day return, 40 calls](figures/fig4_forty_calls_2025.png)
+
+*Figure 4. All 40 usable 2025 calls of the ten companies.*
+
+The ranking did not sort the returns. Across their 20 calls, the five most negative companies averaged −0.10% against SPY over two days and the five least negative +0.33%. Over days 2 to 60 the averages were +2.4% and +2.3%. All 10 examined calls followed beats, and the two day reactions still ran from −14.5% to +8.6%. 40 calls are far too few to test anything. They are enough to show how much noise surrounds an average effect of a third of a point.
+
+#### The assessments
+
+Each note reads the call as of its date in 2025. They illustrate how the framework would direct research. They are not recommendations, and later events are not reflected.
+
+Table 7 separates the tone ranking from the reading of the call. It names the forecast line to check and shows what management said on the next call. The readings and forecast lines were set out after those next calls were known, so the last column does not test them.
+
+**Table 7. From flag to forecast**
+
+| Company and call | Tone ranking | Reading of the call | Forecast line to check | What the next call said |
+| --- | --- | --- | --- | --- |
+| JPMorgan, April 2025 | Most negative | Investigate: risk from the economy | Loan loss reserves, investment banking fees | **Eased.** The bank gave the adverse scenarios lower odds, and its banking outlook was “notably more upbeat” |
+| Palantir, November 2025 | Most negative | Disregard the score: vocabulary | None from tone | **Growth continued. Management guided to 61% revenue growth for 2026** |
+| Palo Alto Networks, May 2025 | Most negative | Disregard most of the score; ask about April | Billings and timing of deals | **Not answered directly.** Contracted revenue still to be recognised grew 24% |
+| American Express, April 2025 | Most negative | Investigate: small business spending | Card spending by small firms, credit losses | **Partly borne out.** Small firms were “a little bit more circumspect”. Credit held up and guidance was reaffirmed |
+| Nvidia, May 2025 | Most negative | Investigate: sales to China | China data centre revenue | **Answered.** “We have not included H20 in our Q3 outlook” |
+| Philip Morris, October 2025 | Least negative | Investigate despite the calm score: promotion costs | ZYN pricing, operating margin | **Partly answered (6 February 2026). Promotion lowered ZYN’s contribution in the second half of 2025, but its gross margin stayed above the average for IQOS** |
+| Gilead, August 2025 | Least negative | Supports the thesis, once the score is corrected | Yeztugo sales | **Answered.** The 75% coverage goal was met nearly three months early |
+| Johnson & Johnson, July 2025 | Least negative | Supports the thesis | Second-half sales growth, operating margin | **Borne out on sales.** Sales guidance rose by about another $300mn; EPS guidance was held |
+| Texas Instruments, July 2025 | Least negative | Investigate despite the calm score: demand pulled forward | Industrial revenue, gross margin | **Worry gained support.** Industrial sales in China did not grow on the quarter, though they were still up about 40% on the year, and the recovery ran “at a slower pace than prior upturns” |
+| Amgen, February 2025 | Least negative | Disregard the score: vocabulary | Denosumab sales | **Too early to say.** Prolia sales still grew 10% |
+
+“Investigate” marks an interesting stock: the call raises a specific question worth looking into before a buy recommendation is made. The answer could strengthen the case or weaken it. JPMorgan, American Express, Nvidia, Philip Morris and Texas Instruments are in this group. Texas Instruments was first marked “Thesis may change”. That was softened on review: the call raised a question about demand while still guiding to growth, and analysts’ forecasts did not fall materially in the month that followed. Tone alone is not a reason to buy or sell any of them.
+
+**JPMorgan (flag confirmed: macro).** See section 4. *Next question for the analyst:* how much further would reserves rise if the unemployment assumption moved another half point?
+
+**Palantir (flag rejected: vocabulary).** See section 4. *Next question:* none from tone. With guidance and forecasts up and the shares down, the debate was about something this measure does not capture, and valuation is the obvious place to look.
+
+**Palo Alto Networks (flag mostly rejected).** “Threat” and “incident” are what the company sells protection against. One passage does deserve attention. Asked about the quarter, Nikesh Arora said: “April was an anomalous month. I think we’re back to normal, in a way.” He added that, with the tariff debate, “It was not an easy quarter to execute.” The company kept its FCF margin targets of at least 37% for the next two fiscal years. *Next question:* did the April deals close, or slip? The company was flagged again in November 2025 (+1.38), when the shares fell 8.1% in 2 days. That makes it a better candidate for work than the May call alone suggests.
+
+**American Express (flag confirmed, answered well).** See section 4. *Next question:* does small business spending hold once customers have finished stocking up ahead of tariffs?
+
+**Nvidia (weak flag, one real issue).** The score rests on 10 negative words. Several come from descriptions of AI models solving “problems”. A few describe US limits on chip sales to China, which management treated plainly: a $4.5bn charge, $8bn of revenue lost from the Q2 outlook, and a market it put at close to $50bn that it could no longer serve. Jensen Huang said the limits “pretty much make it impossible for us to reduce Hopper any further for any productive use”. Guidance was still $45bn for the quarter. *Next question:* what is in the model for China, and is it zero?
+
+**Philip Morris (low score, high caution).** The lowest average in the ranking, because illicit trade, disruption and “difficult” faded from the conversation. The Q3 call itself was contentious. Most of the questions were about discounting on ZYN nicotine pouches, a $100mn cost of promotion and a trimmed operating income growth range, even as EPS guidance rose. On promotion strategy, Emmanuel Babeau said: “I’m not going to discuss how relevant is our commercial policy.” *Next question:* what does ZYN earn at the new, higher level of promotion that management now calls normal?
+
+**Gilead (positive reading confirmed, once corrected).** Without “prevention” the score would have been lower still. Management raised product sales guidance (excluding Veklury) by $0.5bn and HIV growth to about 3% from flat. It declined to raise expectations for the new HIV prevention drug, Yeztugo, only 6 weeks after launch. Johanna Mercier tied that to insurance coverage: “we really need to see the number of covered lives increase over the next quarter or two”. *Next question:* the coverage milestones management volunteered, 75% at 6 months and 90% at 12.
+
+**Johnson & Johnson (positive reading confirmed).** The least negative of the 40 calls, and the content matches. Sales guidance rose by $2bn and EPS guidance by $0.25, and management committed to $55bn of US investment over 4 years. Joseph Wolk said growth in 2026 should be better than in 2025 “based on what we know today”. He held back on margins, citing tariffs and Medicare changes. *Next question:* is the second half acceleration in consensus, and what margin does it assume?
+
+**Texas Instruments (low score misleading).** See section 4. *Next question:* how much of Q2 industrial growth in China was early buying?
+
+**Amgen (low score mostly vocabulary).** The previous four calls used “loss” 16 times, in discussions of weight loss. Its absence explains about half of the fall in the score. The tone toward doubters was defensive in places. When an analyst said some obesity programmes had slipped, Robert Bradway replied: “I’m not sure we’d accept the premise.” Capital spending was guided up to about $2.3bn for 2025, from $1.3bn. *Next question:* how steep is the denosumab decline as biosimilars arrive, which management placed towards the back end of the year?
+
+#### Checks on the list
+
+Scaling each company by its own variability would replace Nvidia with Meta and Amgen and Texas Instruments with Disney and Home Depot. Ranking on net tone would change more: Intel becomes the most negative, Palantir, American Express, JPMorgan and Palo Alto stay in the top 6, and Nvidia drops to 47th. Names that appear under every version (JPMorgan, Palantir, Palo Alto and American Express) are the sturdier ones.
+
+## 6. Using tone in stock selection
+
+The evidence supports tone as one input into deciding what to read and which assumption to question. Four steps after each call would put it to use.
+
+1. **Screen.** Compute unexpected negativity. Look first at calls in the most negative fifth, about +0.7 standard deviations and above in this sample.
+2. **Attribute.** List the words that moved the score. In the ten cases here this changed the reading of about half of the scores.
+3. **Read for what changed.** Compare guidance, capital expenditure plans and stated risks with the previous call. Note which questions were asked repeatedly and whether the answers contained a number.
+4. **Decide whether the thesis moves.** Name the forecast line affected: revenue growth, margins, working capital, capital expenditure, cash flow or credit losses. Then name what would settle it next quarter. If no line changes, the flag is closed.
+
+**Table 8. Combining the signals: what each pattern might suggest**
+
+| Pattern | Research response | Example |
+| --- | --- | --- |
+| More negative tone, cautious guidance, repeated questions left unanswered | Strongest case for a short idea or an estimate cut. Look for what consensus still assumes | None of the ten examined calls fits fully |
+| More negative tone, guidance held, risk quantified | Possible long idea if the shares have sold off on the wording | American Express, April 2025 |
+| More negative tone from outside events | Look sideways: which peers are more exposed? | JPMorgan, April 2025 |
+| Calm wording, guidance for slower growth, analysts pressing on tone | Treat as a possible warning, and check whether forecasts move | Texas Instruments, July 2025 |
+| Calm wording, guidance raised, limits stated openly | Supports an existing long thesis | Johnson & Johnson, July 2025 |
+| Score driven by product or industry vocabulary | Discard the score | Palantir; Gilead; Amgen |
+
+Only the first signal, unexpected negativity, has been tested in this project. The combinations are ideas that arose from reading 10 calls whose outcomes were then looked up, so they need testing on calls that have not been read. Costs, turnover, position size and the time between the call and the next tradable price have not been examined either. Nothing here shows that a portfolio built on these patterns would make money.
+
+For a coverage analyst the likely benefit is attention. During the busiest weeks of reporting season, a score available minutes after a transcript arrives can say which of 30 calls to read tonight, and the word list says where to start.
+
+## 7. Limits and what comes next
+
+**What is established.** Among the 46 companies held out for the test, gloomier Q&As went with weaker two day returns, beyond the EPS and revenue surprises, over calls held 2007 to 2025.
+
+**What remains exploratory.** The 53 company and combined results, the fifths in Figure 1, the 10 company ranking, and all readings of guidance, confidence, defensiveness and investment intentions.
+
+**What limits both:**
+
+- *Timing.* Most companies publish results and hold the call the same evening. With daily prices, the reaction to the Q&A cannot be separated from the reaction to guidance in the release, which the model does not control for. Texas Instruments is a case in point.
+- *Selection.* The companies were chosen because they were worth at least $200bn in November 2026. They are winners by construction, so average returns against SPY are flattering, and the results may not carry over to smaller companies.
+- *Meaning.* The dictionary cannot read context. A new chief executive can also shift the score with no change in the business.
+- *The new data.* Calls held January to September 2026 are about 5% of the total. On their own they could not detect an effect of the size reported here.
+
+**What is being looked into now.** The largest weakness of a word count is that it cannot say what a word refers to. The next stage tests whether a language model can. It starts with five labels: the source of the negative words, the response to a challenge, uncertainty, guidance and capital expenditure. The model’s labels are compared with the author’s own or with published figures, and a label is kept only if it passes a mark set in advance (Appendix E). The labels that pass then have to explain returns or estimate changes that the word count and the reported surprise do not, on calls that were not used to design them. The next stage will also score the calls with a word list adjusted by sector, and compare tone with changes in management’s guidance for a small group of companies. A second report will give the results, including any labels that fail.
+
+## 8. Conclusion
+
+At the largest US companies, a Q&A that is gloomier than usual goes with a slightly weaker share price over two days. The effect is small and the evidence for it is moderately strong among the 46 companies held out for the test. Across all 53, with calls up to September 2026, the range just includes 0. Nothing here shows that it lasts, or that it foretells earnings.
+
+The more practical finding came from reading the calls behind the scores. Half of the most unusual scores in 2025 were distorted by vocabulary, one calm score came with the largest two day fall of the 10, and the loudest warning came from a bank whose own guidance had barely moved. By the next call that warning had eased, while the demand worry behind Texas Instruments’ calm score had gained support. A tone score earns its place in a research process when someone asks which words moved it and whether they change a forecast.
+
+## 9. How the study was done
+
+### Companies
+
+A mega cap is generally defined as a company with a market value of $200bn or more (FINRA, 2022). The starting point was every S&P 500 mega cap on 30th November 2026, taken from a Capital IQ screen that returned 53 companies. Berkshire Hathaway holds no quarterly calls, which left 52. A later export showed the screen had missed Wells Fargo, which qualified. It was added afterwards as an exploratory extension, making 53. The match with the original count of 53 is a coincidence; the two sets are different.
+
+### Developing and validating the method
+
+The method was built on 6 companies: Apple, Microsoft, Nvidia, Amazon, Meta and Tesla. That phase was used to settle the cleaning rules, the choice of the Q&A over the prepared remarks, the four call baseline and the treatment of “question”. It was also used to check the 20 most extreme scores by hand and to plan the size of the main test. Because outcomes for these six had been seen, they were kept out of the confirmatory test, which ran on the other 46. A summary of the development results is in Appendix D.
+
+### Transcripts and scoring
+
+Most transcripts come from a public dataset on Hugging Face, fixed at one version. Gaps were filled from Capital IQ. The score counts only management’s words in the Q&A, leaves out legal boilerplate and pleasantries, and requires at least 200 words. The negative share is compared with the average of the previous four eligible calls, the oldest no more than 500 days earlier.
+
+### Outcomes and model
+
+Day 0 is the first trading session that opens after the call. Returns are the share price return minus SPY’s. EPS and revenue surprises use Capital IQ consensus just before the release. Each regression compares a company with itself and controls for both surprises, the return over the 59 trading days before the call, the usual level of negativity and the length of the Q&A. Standard errors allow for shocks that hit many companies in the same quarter (Driscoll and Kraay, 1998), and the confirmatory p values are adjusted for testing four outcomes (Holm, 1979).
+
+The forecast changes in section 4 use Capital IQ mean estimates for JPMorgan, Texas Instruments and Palantir. Two dates were set for each call: the last trading day before it and about 30 days after it. Where Capital IQ showed no figure for a date, the last one available before that date was used. The figures are dated 9th April and 9th May 2025 for JPMorgan, 21st July and 31st July 2025 for Texas Instruments, and 28th October and 3rd December 2025 for Palantir. The Texas Instruments figure of 31st July was still the latest on 21st August. The four 2026 case studies in section 5 use the same source and the same rule, read from the Capital IQ consensus chart. The later figures are dated 20th May for Philip Morris, 29th May for Mastercard, 4th September for Eli Lilly and 4th and 5th February for JPMorgan. Only rounded changes are shown, because the estimates themselves are licensed.
+
+### What changed along the way
+
+**Table 9. Changes to data and method since the rules were frozen**
+
+| Change | Why | Effect |
+| --- | --- | --- |
+| Capital IQ legal notice removed from 31 transcripts, study rerun | A conversion error had counted the notice as management speech | 46 companies: −0.37 before, −0.34 after. The corrected run is the result of record |
+| Wells Fargo added (exploratory) | Missed by the original screen | 46 companies plus Wells Fargo: −0.37. All 53: −0.31 |
+| 37 transcripts repaired: 25 previously left out, 12 previously misread | Speaker labels or Q&A boundaries were missing or wrong | See Appendix B. Used in the combined result only; the confirmatory result is untouched |
+| Three transcripts from 2005 and early 2006 added as history | They allow one more call each for Disney, Oracle and Microsoft to be scored | Three extra calls |
+| Calls held January to September 2026 added | Extends the study | **Combined two day estimate, with the repairs and early transcripts: −0.34 for the original 46, −0.28 for all 53. The other three outcomes stay inconclusive** |
+
+The effect of the first 21 repairs on past results was known before the decision to use them. The reason for using them is that the repaired text is the correct text. All repairs were included, whichever way they moved the result.
+
+### Reproducing it
+
+Code, dictionary fingerprint, frozen design documents and aggregate results are in the project repository. Transcript text and consensus data are licensed and are not published.
 
 ## References
 
-Davis, A.K., Ge, W., Matsumoto, D. and Zhang, J.L. (2015) ‘The effect of manager-specific optimism on the tone of earnings conference calls’, *Review of Accounting Studies*, 20(2), pp. 639–673. Available at: [https://doi.org/10.1007/s11142-014-9309-4](https://doi.org/10.1007/s11142-014-9309-4).
+Davis, A.K., Ge, W., Matsumoto, D. and Zhang, J.L. (2015) ‘The effect of manager-specific optimism on the tone of earnings conference calls’, *Review of Accounting Studies*, 20(2), pp. 639-673. [doi.org/10.1007/s11142-014-9309-4](https://doi.org/10.1007/s11142-014-9309-4)
 
-Driscoll, J.C. and Kraay, A.C. (1998) ‘Consistent covariance matrix estimation with spatially dependent panel data’, *Review of Economics and Statistics*, 80(4), pp. 549–560. Available at: [https://doi.org/10.1162/003465398557825](https://doi.org/10.1162/003465398557825).
+Driscoll, J.C. and Kraay, A.C. (1998) ‘Consistent covariance matrix estimation with spatially dependent panel data’, *Review of Economics and Statistics*, 80(4), pp. 549-560. [doi.org/10.1162/003465398557825](https://doi.org/10.1162/003465398557825)
 
-Druz, M., Petzev, I., Wagner, A.F. and Zeckhauser, R.J. (2020) ‘When managers change their tone, analysts and investors change their tune’, *Financial Analysts Journal*, 76(2), pp. 47–69. Available at: [https://doi.org/10.1080/0015198X.2019.1707592](https://doi.org/10.1080/0015198X.2019.1707592).
+Druz, M., Petzev, I., Wagner, A.F. and Zeckhauser, R.J. (2020) ‘When managers change their tone, analysts and investors change their tune’, *Financial Analysts Journal*, 76(2), pp. 47-69. [doi.org/10.1080/0015198X.2019.1707592](https://doi.org/10.1080/0015198X.2019.1707592)
 
-Holm, S. (1979) ‘A simple sequentially rejective multiple test procedure’, *Scandinavian Journal of Statistics*, 6(2), pp. 65–70. Available at: [https://www.jstor.org/stable/4615733](https://www.jstor.org/stable/4615733).
+FINRA (2022) *Market Cap Explained*, 30 September. [finra.org/investors/insights/market-cap](https://www.finra.org/investors/insights/market-cap)
 
-Huang, A.H., Wang, H. and Yang, Y. (2023) ‘FinBERT: a large language model for extracting information from financial text’, *Contemporary Accounting Research*, 40(2), pp. 806–841. Available at: [https://doi.org/10.1111/1911-3846.12832](https://doi.org/10.1111/1911-3846.12832).
+Holm, S. (1979) ‘A simple sequentially rejective multiple test procedure’, *Scandinavian Journal of Statistics*, 6(2), pp. 65-70. [jstor.org/stable/4615733](https://www.jstor.org/stable/4615733)
 
-Loughran, T. and McDonald, B. (2011) ‘When is a liability not a liability? Textual analysis, dictionaries, and 10-Ks’, *Journal of Finance*, 66(1), pp. 35–65. Available at: [https://doi.org/10.1111/j.1540-6261.2010.01625.x](https://doi.org/10.1111/j.1540-6261.2010.01625.x).
+Huang, A.H., Wang, H. and Yang, Y. (2023) ‘FinBERT: a large language model for extracting information from financial text’, *Contemporary Accounting Research*, 40(2), pp. 806-841. [doi.org/10.1111/1911-3846.12832](https://doi.org/10.1111/1911-3846.12832)
 
-Matsumoto, D., Pronk, M. and Roelofsen, E. (2011) ‘What makes conference calls useful? The information content of managers’ presentations and analysts’ discussion sessions’, *The Accounting Review*, 86(4), pp. 1383–1414. Available at: [https://doi.org/10.2308/accr-10034](https://doi.org/10.2308/accr-10034).
+Loughran, T. and McDonald, B. (2011) ‘When is a liability not a liability? Textual analysis, dictionaries, and 10-Ks’, *Journal of Finance*, 66(1), pp. 35-65. [doi.org/10.1111/j.1540-6261.2010.01625.x](https://doi.org/10.1111/j.1540-6261.2010.01625.x)
 
-Price, S.M., Doran, J.S., Peterson, D.R. and Bliss, B.A. (2012) ‘Earnings conference calls and stock returns: the incremental informativeness of textual tone’, *Journal of Banking & Finance*, 36(4), pp. 992–1011. Available at: [https://doi.org/10.1016/j.jbankfin.2011.10.013](https://doi.org/10.1016/j.jbankfin.2011.10.013).
+Matsumoto, D., Pronk, M. and Roelofsen, E. (2011) ‘What makes conference calls useful? The information content of managers’ presentations and analysts’ discussion sessions’, *The Accounting Review*, 86(4), pp. 1383-1414. [doi.org/10.2308/accr-10034](https://doi.org/10.2308/accr-10034)
 
-Webb, M.D. (2023) ‘Reworking wild bootstrap-based inference for clustered errors’, *Canadian Journal of Economics*, 56(3), pp. 839–858. Available at: [https://doi.org/10.1111/caje.12661](https://doi.org/10.1111/caje.12661).
+Price, S.M., Doran, J.S., Peterson, D.R. and Bliss, B.A. (2012) ‘Earnings conference calls and stock returns: the incremental informativeness of textual tone’, *Journal of Banking & Finance*, 36(4), pp. 992-1011. [doi.org/10.1016/j.jbankfin.2011.10.013](https://doi.org/10.1016/j.jbankfin.2011.10.013)
 
-## Appendix A. Design detail and chronology
+*Company calls quoted.* Q2 2025: Texas Instruments (22nd July 2025), Johnson & Johnson (16th July 2025), Gilead (7th August 2025). Q1 2025: JPMorgan (11th April 2025), American Express (17th April 2025). Q3 2025: Palantir (3rd November 2025), Philip Morris (21st October 2025). Fiscal Q3 2025: Palo Alto Networks (20th May 2025). Fiscal Q1 2026: Nvidia (28th May 2025). Q4 2024: Amgen (4th February 2025). JPMorgan, American Express and Amgen come from the Hugging Face dataset; the other seven from Capital IQ. 2026 calls: JPMorgan (13th January 2026), Philip Morris (22nd April 2026), Mastercard (30th April 2026), Palantir (4th May 2026) and Eli Lilly (5th August 2026). Next calls quoted in Table 7: JPMorgan (15th July 2025), American Express (18th July 2025), Nvidia (27th August 2025) and Texas Instruments (21st October 2025), all from Capital IQ; Palantir (2nd February 2026).
 
-### A.1 Variables
+## Appendix A. How many companies and calls
 
-| Variable | Definition | Role |
-|---|---|---|
-| ΔNeg (std.) | Q&A negative share minus the mean of the previous four eligible Q&As, divided by its SD over the sample’s primary values (46 firms 0.211 pp; all 52 0.207 pp) | Regressor |
-| CAR[0,+1] | Sum of daily (stock − SPY) simple returns, days 0 to +1 | H1 outcome; H2 control |
-| CAR[+2,+60] | The same, days +2 to +60 | H2 outcome |
-| Volatility ratio | log of the SD of daily log returns over days +2 to +61 divided by that over days −61 to −2 | H3 outcome |
-| SPY volatility ratio | The same ratio for SPY | H3 control |
-| SUE(t), SUE(t+1) | (actual EPS − consensus) ÷ share price at day −2; consensus as of the last trading day before the release | Control; H4 outcome |
-| Revenue surprise | (actual − consensus revenue) ÷ consensus revenue, same timing | Control |
-| CAR[−60,−2] | Abnormal return before the call | Control |
-| Baseline level | Mean negative share of the four baseline Q&As | Control |
-| Q&A length | log of adjusted management words in the Q&A | Control |
+|  | Original 46 | All 53 |
+| --- | --- | --- |
+| Companies in the finished study | 46 | 53 (46, the six development companies and Wells Fargo) |
+| Calls in the two-day test, finished study (January 2007 to December 2025) | 2,660 | 3,128 |
+| Calls in the volatility and earnings tests, finished study | 2,874 | 3,342 |
+| Two-day test after 37 repairs and three early transcripts (from 9 November 2006) | 2,692 | 3,161 |
+| Volatility and earnings tests after repairs | 2,906 | 3,375 |
+| Calls held January to September 2026 in the update | **138, making 2,830 in the combined two day test** | 159, making 3,320. Every call was usable for every outcome |
 
-### A.2 Estimation and inference
+- The 37 repairs do not add 37 calls. Twelve replace calls that were already counted. The other 25 are newly readable, some of them serve only as history, and each can also make later calls testable.
+- The past call file has 3,615 rows for 53 companies. No company has two rows for the same date.
+- The two day test has fewer calls than the others because the reaction day is ambiguous for some calls: 214 in the original 46.
+- One row in the final file has the two day return and the score but lacks a control, so descriptive counts show 3,162 where the regression uses 3,161.
+- The first quarter covered, October to December 2006, contains calls from two companies only.
 
-- **Model:** ordinary least squares with company fixed effects; the estimation sample is the complete cases of each model’s variables (2,660 calls for H1 and H2, 2,874 for H3 and H4; all 52: 3,068 and 3,282).
-- **Primary standard errors:** Driscoll–Kraay (Bartlett kernel, 4 lags, time = calendar quarter of day 0; statsmodels `hac-groupsum`), with t(T − 1) critical values, where T is the number of quarters (76).
-- **Alongside:** standard errors clustered by calendar quarter; a restricted wild cluster bootstrap by company (the slope set to zero under the null, one Webb (2023) six-point weight per company per draw, CR1 t statistic, 9,999 draws, seed 20261212). The bootstrap gives a p value only.
-- **Multiplicity:** Holm over the four Driscoll–Kraay p values of H1–H4 at α = 0.05.
-- **Secondary family (Addendum A1, pilot-motivated):** S1 asks whether the H2 slope differs between 2008–10 and other years; S2 asks whether H1 slopes differ across companies. They form their own Holm family of two and do not affect H1–H4. S1 uses a Driscoll–Kraay test with a wild bootstrap by quarter (Rademacher weights) and counts as supported only if both p values clear the threshold; S2 uses a Wald test of equal company slopes with its p value from a quarter bootstrap.
-- **Why S2 uses a bootstrap:** with 41 restrictions the asymptotic Wald test overrejects; in synthetic tests before the run it rejected a true null 15.7% of the time at the 5% level, against 4.7% for the quarter bootstrap[^29].
+## Appendix B. All four outcomes, with and without the repairs
 
-### A.3 Planned minimum detectable effects
+**Per one standard deviation (0.2112 points) more negative wording, 95% range**
 
-Per one SD of ΔNeg, 80% power, Holm’s first-step α of 0.0125, variance inflation 1.1 for ΔNeg’s correlation with its baseline. DE is the design effect (1: calls behave as independent; 2: common shocks halve the effective sample). Planning residual SDs come from the pilot firms (Addendum A1, 6.1)[^30].
+| Outcome | Sample | Finished study | With repairs and early transcripts | Combined to September 2026 |
+| --- | --- | --- | --- | --- |
+| Two day return, points | 53 | −0.31 (−0.54 to −0.08) | −0.32 (−0.55 to −0.09) | −0.28 (−0.57 to +0.01) |
+|  | 46 | −0.34 (−0.59 to −0.10) | −0.36 (−0.59 to −0.12) | −0.34 (−0.56 to −0.13) |
+| Return, days 2 to 60, points | 53 | +0.39 (−0.01 to +0.78) | +0.37 (−0.03 to +0.77) | +0.35 (−0.05 to +0.74) |
+|  | 46 | +0.37 (−0.15 to +0.90) | +0.35 (−0.18 to +0.87) | +0.32 (−0.08 to +0.71) |
+| Volatility, % | 53 | −0.4 (−1.5 to +0.7) | −0.5 (−1.6 to +0.7) | −0.5 (−1.6 to +0.6) |
+|  | 46 | −0.7 (−1.8 to +0.5) | −0.7 (−1.9 to +0.4) | −0.8 (−1.9 to +0.4) |
+| Next EPS surprise, basis points of price | 53 | −0.8 (−2.9 to +1.2) | −0.8 (−2.9 to +1.2) | −0.8 (−2.8 to +1.2) |
+|  | 46 | −0.3 (−2.7 to +2.1) | −0.3 (−2.7 to +2.1) | −0.3 (−2.6 to +2.0) |
 
-| Hypothesis | n | Planning residual SD | Residual SD in this sample | MDE, DE 1 | MDE, DE 2 |
-|---|---|---|---|---|---|
-| H1 two day return | 2,660 | 7.8% | 6.38% | 0.53 pp | 0.75 pp |
-| H2 drift, days +2 to +60 | 2,660 | 10.9% | 11.79% | 0.74 pp | 1.05 pp |
-| H3 volatility ratio | 2,874 | 0.24 log points | 0.25 log points | 1.6% | 2.2% |
-| H4 next-quarter SUE | 2,874 | 0.17% of price | 0.49% of price | 1.1 bp | 1.6 bp |
+*Only the 46 company finished-study figures were preregistered. The finished study column for the 53 uses that sample’s own standard deviation for the last three outcomes, which is within 2% of 0.2112. In the combined column, ranges for the two day return with 53 companies and for days 2 to 60 with 46 are grouped by company, because the study’s usual method narrowly missed the accuracy mark set in advance (92.7% and 92.9% against 93%). With the usual method those two ranges would be −0.51 to −0.06 and −0.20 to +0.83.*
 
-The MDE is proportional to the residual SD, so multiplying the planned MDE by the ratio of the two SD columns gives the sensitivity each test actually had. This is arithmetic on logged values, not a new power analysis: H1 0.43 to 0.61 pp (0.82 times plan), H2 0.80 to 1.13 pp (1.08), H3 1.7 to 2.4% (1.05) and H4 3.2 to 4.6 bp (2.90). Residual SDs come from notebook 13[^31].
+**Calls held January to September 2026 on their own**
 
-### A.4 Sensitivities and checks for H1
+| Outcome | 53 companies, 159 calls | Original 46, 138 calls |
+| --- | --- | --- |
+| Two day return, points | +0.82 (−1.09 to +2.72) | +0.51 (−1.52 to +2.53) |
+| Return, days 2 to 60, points | −0.77 (−4.45 to +2.91) | −0.80 (−7.31 to +5.71) |
+| Volatility, % | −1.2 (−5.2 to +2.9) | −2.1 (−6.4 to +2.2) |
+| Next EPS surprise, basis points of price | +0.1 (−2.2 to +2.5) | −0.3 (−2.8 to +2.2) |
 
-Fourteen sensitivities apply to H1. They are listed in preregistration section 9, or were added through its section 11 log before any outcome was seen: the “question” words counted as negative; the 400-day baseline rule; ΔNeg standardised within company; excluding 2008–10; excluding sparse or short units; Fama–French three factor abnormal returns; buy and hold abnormal returns; dropping the baseline level and length controls; excluding calls where release and call fall in different sessions; excluding calls with inferred timing; excluding financials; winsorising the outcome at 1% and 99%; excluding Capital IQ fills (ΔNeg rebuilt); and making doubtful Q&A sections ineligible (ΔNeg rebuilt). Three data quality checks fixed before the run add to these: excluding calls with several candidate earnings releases, calls with no release found, and calls flagged by the date check[^32]. All are reported unadjusted.
+These figures are descriptive. The two day estimate has the opposite sign to the main result, but every range includes 0 and also includes the finished study’s estimate, so the 2026 calls neither support nor contradict it. The period covers neither a full year nor the last twelve months, and the January calls mostly report late 2025.
 
-## Appendix B. Robustness detail
+**Side checks on the combined two day result, points**
 
-### B.1 Correction of record
+| Version | 53 companies | Original 46 |
+| --- | --- | --- |
+| Main | −0.28 (−0.57 to +0.01) | −0.34 (−0.56 to −0.13) |
+| Without the early transcripts | −0.29 (−0.58 to +0.00) | −0.35 (−0.56 to −0.13) |
+| Past calls as first recorded | −0.28 (−0.56 to +0.01) | −0.33 (−0.55 to −0.11) |
+| Separate average for each 2026 quarter | −0.29 (−0.58 to +0.00) | −0.34 (−0.55 to −0.12) |
+| Without 2026 calls that needed a PDF | −0.30 (−0.59 to −0.01) | −0.35 (−0.57 to −0.14) |
+| Without 2026 calls that needed the page header rule | −0.27 (−0.56 to +0.02) | −0.32 (−0.55 to −0.10) |
 
-After the first confirmatory run, a conversion error was found. Capital IQ’s legal notice of about 529 words had been counted as management Q&A text in 31 filled calls from 22 of the 46 firms, and through the baselines it also shifted later calls’ ΔNeg; the rerun changed 60 primary values in 16 firms. A corrected rerun was made the run of record[^33]. The first run gave −0.37 pp per SD (95% CI −0.62 to −0.12; Holm p 0.019); the corrected run gives −0.34 pp (−0.59 to −0.10; Holm p 0.022). The first run’s outputs are kept unchanged[^34].
+The estimate barely moves. For the 53 companies the range sits so close to 0 that one version excludes it, which is not a finding. In the same checks on the other three outcomes, every range includes 0 except one: without the PDF calls, the days 2 to 60 estimate for the 53 companies is +0.40 (+0.01 to +0.78), the opposite direction to the prediction.
 
-### B.2 Leaving out one company at a time
+## Appendix C. Robustness of the confirmatory result
 
-In the 46 firms, 43 of the 46 deletions still clear 0.0125, the threshold H1 had to clear as the first Holm step, used here as a reference bar rather than a new adjustment. The three weakest deletions are below; for each, the company bootstrap and quarter-clustered p values move just above 0.05.
+| Check on the 46 companies | Two-day estimate, points | Note |
+| --- | --- | --- |
+| Result of record | −0.34 (−0.59 to −0.10) | p 0.0055; clustered by quarter 0.018; bootstrap by company 0.028; adjusted for four tests 0.022 |
+| 17 planned checks | −0.22 to −0.39 | All negative; 16 of 17 with p below 0.05 |
+| Counting “question” as negative | −0.22 (−0.52 to +0.07) | p 0.14 |
+| Excluding 2008 to 2010 | −0.29 | p 0.039 |
+| Dropping one company at a time | −0.25 to −0.39 | All 46 negative with p below 0.05; bootstrap just above 0.05 without Bank of America, Cisco or Palantir |
+| Do companies differ? | No clear evidence | Bootstrap p 0.29 |
 
-| Company left out | Calls removed | Slope, pp per SD (95% CI) | Driscoll–Kraay p | Bootstrap p | Quarter-clustered p |
-|---|---|---|---|---|---|
-| None (run of record) | 0 | −0.34 (−0.59 to −0.10) | 0.0055 | 0.028 | 0.018 |
-| Bank of America | 70 | −0.27 (−0.53 to −0.02) | 0.034 | 0.063 | 0.0505 |
-| Cisco | 74 | −0.28 (−0.53 to −0.03) | 0.028 | 0.057 | 0.053 |
-| Palantir | 17 | −0.25 (−0.46 to −0.03) | 0.024 | 0.061 | 0.072 |
+All 52 companies from the original screen, development companies included, give −0.28 (−0.51 to −0.06). That is not significant after adjusting for four tests (p 0.060).
 
-Source: notebook 12[^35].
+## Appendix D. Development companies
 
-In the all-52 sample (descriptive), every deletion is also negative (−0.20 to −0.31 pp), and 49 of 52 have an unadjusted Driscoll–Kraay p below 0.05. Dropping Palantir, Bank of America or Cisco gives p values of 0.060 to 0.062. NVDA, whose own slope is the most positive of the 48 firm slopes estimated in the all-52 sample (+1.85 pp per SD, p = 0.025; GEV, PG, Palantir and Walmart have fewer than 20 calls, so no slope of their own), weakens the pooled all-52 estimate: without it the slope is −0.31 pp (95% CI −0.54 to −0.09; Driscoll–Kraay p 0.0073; quarter-clustered p 0.022; the bootstrap was reserved for the three weakest deletions)[^36].
+The development run covered five companies and 325 calls; Tesla had no usable Q&A at the time. It supported none of the four hypotheses. The two-day estimate was +0.14 points with a range from −0.76 to +1.03, nearly four times as wide as the later test. Nvidia had the most positive relationship of any company between gloomier tone and returns, then and in the full sample (+1.85 points). These results shaped two extra questions, whether the effect differs between companies and whether drift differs in 2008 to 2010. Both came back inconclusive on the 46 companies.
 
-### B.3 Company-by-company slopes
+## Appendix E. How the contextual labels are being tested
 
-Estimated separately for the 42 companies with at least 20 calls (median 69 calls), the slopes are noisy: 21 are negative and 21 positive, and only Cisco (−2.35 pp) and RTX (−1.23 pp) have intervals that exclude 0, against 2.1 expected by chance. Their precision-weighted average is −0.14 pp (p = 0.09). It is smaller than the pooled −0.34 pp, partly because each firm’s own regression lets its controls differ, so the two are not directly comparable. The preregistered test of equal slopes (S2, section 9) does not reject (bootstrap p 0.29). A descriptive heterogeneity statistic, which was not a planned test, gives a lower p (Cochran’s Q p = 0.025; I² = 32%)[^37]. So the data neither show that a few firms drive H1 nor rule out real differences between firms.
+The readings in sections 4 and 5 have not been validated. The test below is under way, and the full scheme and results will be in the second report.
 
-[^1]: E/outputs_15_figure1/fig1_data_15.csv.
+**Method and test.** The first test covers five labels: what each negative word refers to, how management responds to a challenge, how it expresses uncertainty, and the direction of guidance and of capital spending. The model must quote the passage behind each label. The author labels a sample by hand, without seeing the model’s answers or any returns. A label is used only if agreement (kappa) is at least 0.6. One that misses is redefined and tried once more on new passages, then dropped if it misses again. Guidance and capital spending are checked against published figures, and at least 90% must match. All results are reported, including labels that fail. A language model may already know what happened to these companies, so its labels on past calls will not be used to explain returns.
 
-[^2]: Tracker, row 27.
+## Appendix F. Rules and data notes for the company section
 
-[^3]: E/outputs_01_universe/universe_status_01.csv *(not published)*; the universe is in E/data/reference/megacap_universe_2026-11-30.csv.
+**Selection rule**, saved before the ranking or any returns were seen: average unexpected negativity over the calendar year; at least three usable calls in a full year, or two for the January to September 2026 list; five highest and five lowest; no substitutions; examine the most extreme call in the relevant direction; returns joined last and shown for every usable call.
 
-[^4]: Preregistration, section 10.1.
+**Detailed case studies, 2026 list.** The two highest and two lowest companies get a detailed case study, with no substitutions, and are named before any company’s 2026 return is opened. This was fixed on 24 December 2026, after the 2025 results were known and before any 2026 result. One extra case may be added later and is labelled “chosen after seeing its returns”. The case studies are research ideas, not recommendations to buy or sell.
 
-[^5]: Tracker, Decision 44a.
+All 30 calls held January to September 2026: two day return against SPY, with unexpected negativity (SD) in brackets.
 
-[^6]: Tracker, rows 62–63; preregistration, section 11.
+| Company | First call | Second call | Third call |
+| --- | --- | --- | --- |
+| Philip Morris | −2.5% (+0.95) | +9.6% (+2.13) | +3.0% (+0.78) |
+| Mastercard | +3.9% (+0.60) | −7.0% (+1.80) | −0.6% (+0.40) |
+| Exxon Mobil | −1.7% (+1.25) | −0.3% (+1.42) | −3.4% (−0.13) |
+| Amgen | +10.3% (+2.78) | −6.5% (−1.41) | +4.2% (+0.83) |
+| Johnson & Johnson | −1.5% (+1.09) | −1.7% (+0.66) | −1.4% (+0.05) |
+| Eli Lilly | +4.3% (−1.52) | +11.6% (−1.48) | +7.1% (−1.86) |
+| JPMorgan | −4.5% (−1.73) | −4.5% (−0.11) | +2.9% (−0.98) |
+| Thermo Fisher Scientific | −4.4% (−0.26) | −8.9% (−0.69) | +9.1% (−1.06) |
+| Palantir | −3.4% (−0.21) | −10.7% (−0.93) | +25.3% (−0.66) |
+| Apple | +4.3% (+0.31) | +2.1% (−0.68) | −11.3% (−1.08) |
 
-[^7]: Preregistration, section 3.4.
+The 2025 calls of that year’s ten companies follow.
 
-[^8]: E/outputs_08_consensus/consensus_audit_08.csv *(not published)*; tracker, Decision 59.
+**All 40 calls**, with returns, are in [`selected_calls_2025_with_returns.csv`](data/selected_calls_2025_with_returns.csv).
 
-[^9]: Tracker, Decision 5.
+| Company | Two-day return vs SPY: Q1 call | Q2 call | Q3 call | Q4 call |
+| --- | --- | --- | --- | --- |
+| JPMorgan | +1.1% (+0.60) | +0.6% (+3.10) | −0.9% (−0.49) | −1.0% (+1.29) |
+| Palantir | +20.5% (+1.20) | −10.1% (+1.25) | +11.2% (−0.28) | −8.6% (+1.60) |
+| Palo Alto Networks | +2.9% (−0.83) | −2.5% (+1.64) | +5.4% (+0.33) | −8.1% (+1.38) |
+| American Express | −1.2% (+0.73) | −1.9% (+1.29) | −4.1% (−0.64) | +6.5% (+0.93) |
+| Nvidia | −4.5% (−0.57) | 0.0% (+1.10) | −3.9% (+0.74) | −3.6% (+0.67) |
+| Philip Morris | +10.9% (+0.24) | −0.1% (−1.30) | −9.7% (−1.32) | −0.1% (−1.58) |
+| Gilead | +9.3% (−0.77) | −0.5% (−0.87) | +8.6% (−0.89) | +2.5% (−0.31) |
+| Johnson & Johnson | −2.1% (+0.60) | +2.2% (+0.53) | +4.2% (−2.02) | −0.2% (−1.30) |
+| Texas Instruments | −5.0% (+1.30) | +4.2% (−0.84) | −14.5% (−1.29) | −4.8% (−1.27) |
+| Amgen | +2.5% (−1.10) | −2.2% (−0.70) | −5.8% (−0.12) | +7.2% (−0.13) |
 
-[^10]: Tracker, Decision 10.
+*Columns are the calendar quarters in which the calls were held. Unexpected negativity in brackets, in standard deviations.*
 
-[^11]: docs/methodology/stage4_methodology_unexpected_tone.md, questions Q2–Q5.
+**A scoring difference.** Rescoring 67 calls held in 2024 and 2025 by these ten companies reproduced the study’s figures exactly for 66. For Johnson & Johnson’s call of 16 July 2025, the study counted 3,895 management words and the rescoring counts 3,822. The gap is the length of one analyst’s question, which appears to have been counted as management speech. The negative count is identical and the score would change by about 0.004 points (0.02 standard deviations), so nothing here is affected.
 
-[^12]: pilot_6_companies/reports/stage4_signoff_review.md *(not published)*.
+**Quotations** follow the transcripts on the companies’ own websites for JPMorgan, Texas Instruments, Nvidia, Palo Alto Networks and Johnson & Johnson. For Palantir, American Express, Philip Morris, Gilead and Amgen they were checked against a second published transcript.
 
-[^13]: Tracker, Decision 47.
-
-[^14]: Preregistration, section 5.
-
-[^15]: Preregistration, sections 5 and 7.
-
-[^16]: E/outputs_10_confirmatory_test/power_10.csv.
-
-[^17]: E/outputs_13_outcome_sds/sd_13.csv.
-
-[^18]: Tracker, Decision 23.
-
-[^19]: pilot_6_companies/outputs_06_hypothesis_tests/results_primary_06.csv.
-
-[^20]: pilot_6_companies/reports/stage5_pilot_results_interpretation.md.
-
-[^21]: E/outputs_11_all52/results_all52_vs_46_11.csv; E/outputs_10_confirmatory_test/results_primary_10.csv.
-
-[^22]: E/outputs_13_outcome_sds/sd_13.csv.
-
-[^23]: E/outputs_10_confirmatory_test/results_sensitivity_10.csv.
-
-[^24]: E/outputs_10_confirmatory_test/results_sensitivity_10.csv.
-
-[^25]: E/outputs_10_confirmatory_test/results_sensitivity_10.csv.
-
-[^26]: Tracker, rows 75 and 75a.
-
-[^27]: docs/methodology/stage5_megacap_addendum_A1.md; E/outputs_10_confirmatory_test/results_secondary_10.csv.
-
-[^28]: E/outputs_10_confirmatory_test/power_10.csv.
-
-[^29]: Tracker, row 70.
-
-[^30]: E/outputs_10_confirmatory_test/power_10.csv.
-
-[^31]: E/outputs_13_outcome_sds/sd_13.csv; tracker, row 76a.
-
-[^32]: Tracker, Decision 70.
-
-[^33]: Tracker, rows 72 and 72a.
-
-[^34]: E/outputs_10_confirmatory_test_asrun_2026-12-15/.
-
-[^35]: E/outputs_12_leave_one_out/loo_h1_12.csv.
-
-[^36]: E/outputs_11_all52/results_firm_by_firm_11.csv.
-
-[^37]: E/outputs_10_confirmatory_test/results_firm_by_firm_10.csv and results_secondary_10.csv.
-
-[^38]: E/outputs_16_wfc_exploratory/results_side_by_side_16.csv and wfc_h1_slope_16.csv; tracker, Decision 83i.
+For the 2026 case studies, JPMorgan’s quotations follow the company’s own transcript, and Mastercard’s and Eli Lilly’s were checked against a second published transcript. Philip Morris is paraphrased because the published transcripts differ slightly.

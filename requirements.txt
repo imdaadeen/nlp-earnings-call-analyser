@@ -1,5 +1,6 @@
 # Python 3.13 (Google Colab, December 2026).
-# Versions below are the ones recorded in the pilot's run_info files.
+# Versions below are the ones recorded in the pilot's run_info files. The expansion and annual update
+# notebooks install their own pinned versions in an early cell (pandas 3.1.2, statsmodels 0.14.6).
 # Notebook 03 was run locally with pandas 3.0.5 (run_info_03.csv); notebooks 04-06 used pandas 2.2.3 in Colab.
 
 # Core analysis (run_info_06.csv)
@@ -19,4 +20,4 @@ openpyxl               # reads Capital IQ Excel exports, notebook 04
 
 # Notebook tooling
 jupyter
-papermill              # optional: run a notebook from the pilot folder (see pilot_6_companies/README.md)
+papermill              # optional: run a notebook from the pilot folder

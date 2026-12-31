@@ -7,7 +7,7 @@ Apple, Microsoft, NVIDIA, Amazon, Meta and Tesla, 374 calls from January 2006 to
 | # | Notebook | What it does |
 |---|---|---|
 | 02 | `02_lm_sentiment_baseline` | Loughran-McDonald scores per call and section, management speech only |
-| 03 | `03_unexpected_tone` | ΔNeg against the four-call baseline, with a manual review of the 20 most extreme calls and a list of the measure's limitations (L1 to L10) |
+| 03 | `03_unexpected_tone` | ΔNeg against the four-call baseline, with a review of the 20 most extreme calls and a list of the measure's limitations (L1 to L10) |
 | 04 | `04_pilot_data_pull` | Event timing from SEC EDGAR, prices, consensus |
 | 05 | `05_analysis_variables` | Abnormal returns, volatility, earnings surprises, controls |
 | 06 | `06_hypothesis_tests` | H1 to H4 with Driscoll-Kraay, quarter-clustered and wild bootstrap inference |

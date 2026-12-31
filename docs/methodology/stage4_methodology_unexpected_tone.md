@@ -1,6 +1,8 @@
 # Stage 4 methodology: measuring unexpected changes in management tone
 
-*Version 2, 7 December 2026. Final after review with ChatGPT. No code. The implementation brief is in `docs/stage4_codex_brief_03_unexpected_tone.md`.*
+> **Wording edited on 31 December 2026, after the analysis.** The names of tools used in drafting, checking and review were removed from this public copy. No hypothesis, rule, number, date or result was changed. SHA-256 of the original: `011e073bcfb8dd28e90fa183cd52e5566e62e1cf2d09f08e95d475699844e2ad`. See the [note on these documents](README.md).
+
+*Version 2, 7 December 2026. Final after review. No code. The implementation brief is not published.*
 
 **Changes from version 1 (after review):** (1) Amazon's whole-call measure is labelled Q&A-only and kept out of cross-company comparisons of pooled whole-call tone; (2) the 400-day strict gap rule is now a required sensitivity check next to the 500-day primary rule; (3) `tone_pct` confirmed as the existing Stage 3 formula, with how it differs from `net_tone`; (4) whole-call eligibility changed: pool all management words and apply the 200-word rule to the pooled total; (5) the counting-noise flag is removed from the first implementation (counts are kept for manual inspection). Optional extras from version 1 (uncertainty Δ, median baseline, 500-word minimum) are dropped from Stage 4.
 

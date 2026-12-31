@@ -1,6 +1,8 @@
 # Addendum A1 to the Stage 5 pre-registration: two pilot-motivated secondary questions for the mega-cap sample (APPROVED 12 Dec 2026)
 
-*Drafted 12 Dec 2026 by Claude after ChatGPT's review of the pilot results. Status: **approved by Imdaad on 12 Dec 2026 (S2 on H1 only)**, logged in section 11 of `docs/stage5_preregistration_v3.1_FROZEN.md`. Frozen from approval: any later change goes in the deviations log. No mega-cap transcript, tone or outcome data has been processed or inspected. Skills used: hypothesis-generation, statistical-power, statsmodels, scientific-critical-thinking.*
+> **Wording edited on 31 December 2026, after the analysis.** The names of tools used in drafting, checking and review were removed from this public copy. No hypothesis, rule, number, date or result was changed. SHA-256 of the original: `7f0dbc2054261e06242f9b77c3f822bdd3c991691e19fbab0d4e550943a34bfe`. See the [note on these documents](README.md).
+
+*Drafted 12 Dec 2026 after a review of the pilot results. Status: **approved by Imdaad on 12 Dec 2026 (S2 on H1 only)**, logged in section 11 of `docs/stage5_preregistration_v3.1_FROZEN.md`. Frozen from approval: any later change goes in the deviations log. No mega-cap transcript, tone or outcome data has been processed or inspected.*
 
 ## 0. Boundary with the frozen plan
 
